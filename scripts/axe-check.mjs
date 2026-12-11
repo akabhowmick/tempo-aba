@@ -28,8 +28,8 @@ let contrastViolations = 0, otherViolations = 0, contrastIncomplete = 0, runs = 
 const other = new Map();
 
 // axe cannot resolve white text over photos and gradients ("needs review"). Measure it instead:
-// hide the text, screenshot the box it sits in, and take the LIGHTEST pixels behind it (98th percentile).
-// White text must reach 4.5:1 (3:1 if large) against those, which is the worst case for the box.
+// hide the text, screenshot the box it sits in, and take the single LIGHTEST pixel behind it.
+// White text must reach 4.5:1 (3:1 if large) against that pixel, so every point behind the text passes.
 const lumOf = (r, g, b) => [r, g, b].map((v) => v / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
 let measured = 0, measuredFail = 0, measuredMin = 99;
 async function measureOnPhoto(page, selector, label) {
@@ -54,13 +54,13 @@ async function measureOnPhoto(page, selector, label) {
   const lums = [];
   for (let i = 0; i < data.length; i += im.channels) lums.push(lumOf(data[i], data[i + 1], data[i + 2]));
   lums.sort((a, b) => a - b);
-  const light = lums[Math.min(lums.length - 1, Math.floor(lums.length * 0.98))];
+  const light = lums[lums.length - 1];
   const r = 1.05 / (light + 0.05);
   const large = info.size >= 24 || (info.size >= 18.66 && info.bold);
   const need = large ? 3 : 4.5;
   measured++;
   measuredMin = Math.min(measuredMin, r / need);
-  if (r < need) { measuredFail++; contrastViolations++; console.log(`  CONTRAST (measured on photo) ${label}: ${selector.slice(0, 80)} white on lightest pixels = ${r.toFixed(2)}:1, needs ${need}`); }
+  if (r < need) { measuredFail++; contrastViolations++; console.log(`  CONTRAST (measured on photo) ${label}: ${selector.slice(0, 80)} white on the lightest pixel = ${r.toFixed(2)}:1, needs ${need}`); }
   return true;
 }
 

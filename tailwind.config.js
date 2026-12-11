@@ -24,7 +24,7 @@ module.exports = {
 
       // Neutrals and status
       white: v("white"),
-      black: v("black"),
+      black: v("black"), // tempo-aba only (see the TEMPO ABA ONLY block in tokens.css)
       "deep-sage-dark": v("deep-sage-dark"),
       "gray-muted": v("gray-muted"),
       error: v("error"),
@@ -51,6 +51,7 @@ module.exports = {
       divider: v("divider"),
       "divider-faint": v("divider-faint"),
       "divider-on-dark": v("divider-on-dark"),
+      // tempo-aba only (see the TEMPO ABA ONLY block in tokens.css)
       overlay: v("overlay"),
       "overlay-strong": v("overlay-strong"),
       scrim: v("scrim"),

@@ -21,7 +21,6 @@
 
   /* ---- Neutrals and status that sit outside the five brand tokens ---- */
   --color-white:#FFFFFF;
-  --color-black:#000000;            /* only ever mixed to transparent: photo overlays and text shadows */
   --color-deep-sage-dark:#335750;   /* primary hover: darker than deep-sage, never lighter */
   --color-gray-muted:#5A5A5A;       /* secondary text; lightest allowed on ivory or white */
   --color-error:#B3261E;            /* 6.5:1 on white, 5.6:1 on ivory. Paired with an icon + message text. */
@@ -52,13 +51,23 @@
   --color-divider:color-mix(in srgb,var(--color-sage) 45%,transparent);
   --color-divider-faint:color-mix(in srgb,var(--color-sage) 25%,transparent);
   --color-divider-on-dark:color-mix(in srgb,var(--color-soft-green) 35%,transparent);
-  --color-overlay:color-mix(in srgb,var(--color-black) 40%,transparent);        /* fixed dark layer under white text on photos */
-  --color-overlay-strong:color-mix(in srgb,var(--color-black) 55%,transparent);
-  --color-scrim:color-mix(in srgb,var(--color-black) 40%,transparent);          /* behind modal dialogs */
   --shadow:0 12px 32px color-mix(in srgb,var(--color-deep-sage) 13%,transparent);
   --shadow-soft:0 10px 26px color-mix(in srgb,var(--color-deep-sage) 10%,transparent);
   --shadow-lift:0 16px 36px color-mix(in srgb,var(--color-deep-sage) 20%,transparent);
-  --gradient-hero:linear-gradient(to top,color-mix(in srgb,var(--color-black) 80%,transparent) 0%,color-mix(in srgb,var(--color-black) 62%,transparent) 45%,transparent 90%);
+
+  /* ================================================================================================
+     TEMPO ABA ONLY. These tokens are NOT in tempo-academy's tokens.css. If the two files are ever
+     merged into one shared file, keep this block local to tempo-aba (or move it to a tempo-aba
+     override file). They exist for white text over photos, which this site has and academy does not.
+     ================================================================================================ */
+  --color-black:#000000;                                                        /* only ever mixed to transparent: overlays and text shadows */
+  --color-overlay:color-mix(in srgb,var(--color-black) 40%,transparent);        /* fixed dark layer under white text on service cards */
+  --color-overlay-strong:color-mix(in srgb,var(--color-black) 55%,transparent); /* page-title photo banner */
+  --color-scrim:color-mix(in srgb,var(--color-black) 40%,transparent);          /* behind modal dialogs */
   --gradient-banner:linear-gradient(to bottom,color-mix(in srgb,var(--color-black) 30%,transparent),color-mix(in srgb,var(--color-black) 60%,transparent));
+  /* Hero: measured in px from the bottom because the text block is anchored there (button 16-80px,
+     tagline 120-200px, heading 185-305px at every width). Darkest (62%) behind the tagline and heading,
+     lighter under the button where there is no text, fading out above so the rest of the photo stays light. */
+  --gradient-hero:linear-gradient(to top,color-mix(in srgb,var(--color-black) 45%,transparent) 0px,color-mix(in srgb,var(--color-black) 62%,transparent) 110px,color-mix(in srgb,var(--color-black) 62%,transparent) 310px,transparent 480px);
   --text-shadow-on-photo:0 2px 8px color-mix(in srgb,var(--color-black) 55%,transparent);
 }
