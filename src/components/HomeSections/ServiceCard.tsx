@@ -22,7 +22,7 @@ export const ServiceCard = ({ service }: { service: ServiceCardProps }) => {
       <Link
         to={cardLink}
         onClick={() => window.scrollTo(0, 0)}
-        className="block w-full h-full group focus:outline-none focus:ring-4 focus:ring-green-700 focus:ring-offset-2 rounded-lg"
+        className="block w-full h-full group rounded-lg"
         aria-label={`Learn more about ${cardTitle}: ${cardDescription}`}
       >
         <motion.div
@@ -41,7 +41,8 @@ export const ServiceCard = ({ service }: { service: ServiceCardProps }) => {
             className="w-full h-full object-cover" 
           />
 
-          {/* Background Gradient */}
+          {/* Fixed dark layer keeps the white text readable on any photo; the gradient adds the brand tint */}
+          <div className="absolute inset-0 bg-overlay" />
           <div className={`absolute inset-0 bg-gradient-to-t ${cardGradient} opacity-85`} />
 
           {/* Title and Description */}

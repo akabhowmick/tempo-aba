@@ -14,7 +14,6 @@ import cesiaImage from "../assets/siteImages/members/cesia.webp";
 import jordanImage from "../assets/siteImages/members/jordan.jpg";
 
 import resourceImage1 from "../assets/siteImages/new/tempo_free_parent_resources.png";
-import backgroundImage from "../assets/siteImages/sitebg.webp";
 
 import servicePageImage1 from "../assets/siteImages/home/IMG_5459.webp";
 import homeAbaImage from "../assets/siteImages/new/image1.jpg";
@@ -34,7 +33,6 @@ type NavMenuItem = { name: string; path?: undefined; submenu: { name: string; pa
 type NavItem = NavLinkItem | NavMenuItem;
 
 export const content = {
-  siteBG: backgroundImage,
   header: {
     siteLogo: logov1,
     siteLogo2: logov2,
@@ -94,7 +92,7 @@ export const content = {
           "Tailored ABA support in the comfort of your child’s home for effective skill generalization.",
         cardImage: serviceImage1,
         cardLink: "/services/home", // Link to the specific service page
-        cardGradient: "from-purple-500 to-transparent", // Custom gradient
+        cardGradient: "from-deep-sage to-transparent", // Custom gradient
       },
       {
         cardTitle: "Community Based ABA",
@@ -102,7 +100,7 @@ export const content = {
           "We integrate community outings into your child’s program to support real-world skill development.",
         cardImage: serviceImage2,
         cardLink: "/services/community", // Link to the specific service page
-        cardGradient: "from-blue-500 to-transparent", // Custom gradient
+        cardGradient: "from-deep-sage to-transparent", // Custom gradient
       },
       {
         cardTitle: "School-Based ABA",
@@ -110,14 +108,14 @@ export const content = {
           "We provide ABA services in schools to support your child’s success in the classroom.",
         cardImage: serviceImage3,
         cardLink: "/services/school", // Link to the specific service page
-        cardGradient: "from-green-700 to-transparent", // Custom gradient
+        cardGradient: "from-deep-sage to-transparent", // Custom gradient
       },
       // {
       //   cardTitle: "Center-Based ABA",
       //   cardDescription: "Our clinics offer ABA therapy in a structured, professional setting.",
       //   cardImage: serviceImage4,
       //   cardLink: "/services/center", // Link to the specific service page
-      //   cardGradient: "from-yellow-500 to-transparent", // Custom gradient
+      //   cardGradient: "from-deep-sage to-transparent", // Custom gradient
       // },
       {
         cardTitle: "Parent Training and Workshops",
@@ -125,7 +123,7 @@ export const content = {
           "We integrate community outings into your child’s program to support real-world skill development.",
         cardImage: serviceImage5,
         cardLink: "/services/parentTraining", // Link to the specific service page
-        cardGradient: "from-orange-500 to-transparent", // Custom gradient
+        cardGradient: "from-deep-sage to-transparent", // Custom gradient
       },
       {
         cardTitle: "Transition to Adulthood",
@@ -133,14 +131,14 @@ export const content = {
           "We provide ABA services in schools to support your child’s success in the classroom.",
         cardImage: serviceImage6,
         cardLink: "/services/transition", // Link to the specific service page
-        cardGradient: "from-red-600 to-transparent", // Custom gradient
+        cardGradient: "from-deep-sage to-transparent", // Custom gradient
       },
       {
         cardTitle: "Behavioral Consultation",
         cardDescription: "Our clinics offer ABA therapy in a structured, professional setting.",
         cardImage: serviceImage7,
         cardLink: "/services/behavior", // Link to the specific service page
-        cardGradient: "from-purple-500 to-transparent", // Custom gradient
+        cardGradient: "from-deep-sage to-transparent", // Custom gradient
       },
     ],
   },

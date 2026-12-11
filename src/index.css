@@ -2,6 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Brand colors live in tokens.css (imported in main.tsx). No color values here. */
+
+:root {
+  --focus-ring: var(--color-focus);
+}
+/* Deep-sage surfaces (header, footer, timeline cards, CTA bands): a deep-sage ring would vanish */
+.on-dark {
+  --focus-ring: var(--color-focus-on-dark);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1; /* Firefox fix */
+  }
+}
 
 /* Screen reader only class */
 .sr-only {
@@ -16,25 +38,21 @@
   border-width: 0;
 }
 
-/* Focus visible styles */
-*:focus-visible {
-  outline: 3px solid #16a34a; /* green-600 - thicker outline */
+/* Focus visible styles: 2px ring with an offset on every interactive element.
+   MUI's ButtonBase sets outline: 0 on its own class, so it is named here to outrank it. */
+*:focus-visible,
+.MuiButtonBase-root:focus-visible {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-  border-radius: 2px; /* softer corners */
 }
 
-/* Add focus for buttons specifically */
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid #16a34a;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2); /* green glow */
+/* react-vertical-timeline-component ships its own white line and gray/black shadows: use the tokens */
+.vertical-timeline::before {
+  background: var(--color-sage); /* decorative line, carries no text */
 }
-
-@layer base {
-  input::placeholder,
-  textarea::placeholder {
-    color: #6b7280; /* gray-500 - better than default gray-400 */
-    opacity: 1; /* Firefox fix */
-  }
+.vertical-timeline-element-content {
+  box-shadow: var(--shadow-soft);
+}
+.vertical-timeline-element-icon {
+  box-shadow: 0 0 0 4px var(--color-surface), var(--shadow-soft);
 }

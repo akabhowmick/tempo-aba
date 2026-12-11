@@ -12,14 +12,14 @@ export const InsurancePage: React.FC = () => {
       <div className="max-w-4xl mx-auto p-6">
         {/* Icon and description */}
         <div className="text-center mb-8">
-          <div className="text-orange-500 text-3xl mb-4">
+          <div className="text-deep-sage text-3xl mb-4">
             <i className="fas fa-crown" />
           </div>
           <p className="text-lg">
             TEMPO ABA proudly accepts most major commercial health plans, offering both in-network
             and out-of-network benefits, as well as Medicaid. Please note that insurance plans can
             differ in their coverage and benefits for our{" "}
-            <span className="text-orange-500 font-bold">Applied Behavior Analysis (ABA)</span>{" "}
+            <span className="text-deep-sage font-bold">Applied Behavior Analysis (ABA)</span>{" "}
             therapy services.
           </p>
         </div>
@@ -41,7 +41,7 @@ export const InsurancePage: React.FC = () => {
 
           {/* Text Section */}
           <div className="w-full md:w-1/2 pl-6 mt-6 md:mt-0">
-            <h2 className="text-2xl font-bold text-blue-900 mb-4">Here to Help</h2>
+            <h2 className="text-2xl font-bold text-heading mb-4">Here to Help</h2>
             <p className="text-lg">
               Our team is dedicated to assisting you in understanding your benefits and coverage. We
               can help you determine which services are covered by your plan and provide clarity on

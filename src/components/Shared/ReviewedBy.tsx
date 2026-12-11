@@ -12,7 +12,7 @@ export const ReviewedBy = ({ name, date }: { name?: string; date?: string }) => 
     ? date
     : parsed.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   return (
-    <p className="mt-8 text-center text-sm text-gray-700">
+    <p className="mt-8 text-center text-sm text-text-muted">
       Reviewed by {name} on <time dateTime={date}>{label}</time>
     </p>
   );

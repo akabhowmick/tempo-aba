@@ -32,10 +32,10 @@ export const FollowUp = () => {
                 />
               </div>
               <div className="text-center flex flex-col flex-grow">
-                <h2 className="text-3xl font-bold mb-4 text-green-800">
+                <h2 className="text-3xl font-bold mb-4 text-heading">
                   {card.text.title}
                 </h2>
-                <p className="text-lg mb-6 text-left text-gray-700 flex-grow">
+                <p className="text-lg mb-6 text-left text-text flex-grow">
                   {card.text.description}
                 </p>
                 <Link
@@ -44,7 +44,7 @@ export const FollowUp = () => {
                     window.scrollTo(0, 0);
                   }}
                 >
-                  <button className="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded w-full transition-colors">
+                  <button className="bg-primary hover:bg-primary-hover text-on-primary px-6 py-3 rounded w-full transition-colors">
                     {card.text.buttonText}
                   </button>
                 </Link>

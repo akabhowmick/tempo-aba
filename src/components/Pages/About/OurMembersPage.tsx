@@ -37,14 +37,14 @@ const TeamBioCard = ({
         src={imageUrl}
       />
     </div>
-    <h2 className="text-xl font-bold text-black mt-2">
-      {name} - <span className="text-black">{credentials}</span>
+    <h2 className="text-xl font-bold text-text mt-2">
+      {name} - <span className="text-text">{credentials}</span>
     </h2>
-    <p className="text-md font-semibold text-black">{title}</p>
-    <p className="text-sm text-black mt-2 py-2">{truncateText(bio, 250)}</p>
+    <p className="text-md font-semibold text-text">{title}</p>
+    <p className="text-sm text-text mt-2 py-2">{truncateText(bio, 250)}</p>
     <Link
       to={profileLink}
-      className="text-blue-900 underline font-semibold mt-2 inline-block"
+      className="text-link underline font-semibold mt-2 inline-block hover:text-link-hover"
       onClick={() => {
         window.scrollTo(0, 0); // Scroll to top
       }}
