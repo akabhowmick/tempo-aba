@@ -59,8 +59,8 @@ export const ABAResourcesPage = () => {
         {resources.map((resource, index) => (
           <motion.li
             key={index}
-            className="relative border bg-white rounded-lg shadow-lg hover:bg-white flex flex-col md:flex-row md:w-full md:max-w-md" // Set max width for each card
-            whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.2)" }}
+            className="relative border bg-card rounded-lg shadow-lg flex flex-col md:flex-row md:w-full md:max-w-md" // Set max width for each card
+            whileHover={{ scale: 1.05, boxShadow: "var(--shadow-lift)" }}
             transition={{ duration: 0.3 }}
           >
             <Link
@@ -84,9 +84,9 @@ export const ABAResourcesPage = () => {
               {/* Resource Info */}
               <div className="flex-1">
                 <h2 className="text-xl font-semibold mb-2">
-                  <p className="text-blue-800 hover:underline">{resource.name}</p>
+                  <p className="text-link underline hover:text-link-hover">{resource.name}</p>
                 </h2>
-                <p className="text-white">{resource.description}</p>
+                <p className="text-text">{resource.description}</p>
               </div>
             </Link>
           </motion.li>

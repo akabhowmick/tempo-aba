@@ -58,5 +58,7 @@
   --shadow:0 12px 32px color-mix(in srgb,var(--color-deep-sage) 13%,transparent);
   --shadow-soft:0 10px 26px color-mix(in srgb,var(--color-deep-sage) 10%,transparent);
   --shadow-lift:0 16px 36px color-mix(in srgb,var(--color-deep-sage) 20%,transparent);
+  --gradient-hero:linear-gradient(to top,color-mix(in srgb,var(--color-black) 70%,transparent),color-mix(in srgb,var(--color-black) 20%,transparent),transparent);
+  --gradient-banner:linear-gradient(to bottom,color-mix(in srgb,var(--color-black) 30%,transparent),color-mix(in srgb,var(--color-black) 60%,transparent));
   --text-shadow-on-photo:0 2px 8px color-mix(in srgb,var(--color-black) 55%,transparent);
 }

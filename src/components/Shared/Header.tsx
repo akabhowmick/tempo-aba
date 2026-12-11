@@ -25,9 +25,9 @@ export const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-green-700">
+      <header className="on-dark sticky top-0 z-50 bg-primary">
         <AppBar position="sticky" id="app-bar" className="z-50">
-          <Toolbar className="flex justify-between bg-green-700 p-2">
+          <Toolbar className="flex justify-between bg-primary p-2">
             {/* Logo */}
             <Link
               to="/"
@@ -76,7 +76,7 @@ export const Header = () => {
 
                     {/* Submenu */}
                     <div
-                      className={`w-max absolute left-0 bg-green-800 text-white shadow-lg rounded-md z-50 transition-opacity duration-300 ${
+                      className={`w-max absolute left-0 bg-primary text-white shadow-lg rounded-md z-50 transition-opacity duration-300 ${
                         isDropdownOpen === item.name ? "opacity-100 visible" : "opacity-0 invisible"
                       }`}
                       role="menu"
@@ -87,7 +87,7 @@ export const Header = () => {
                           <Link
                             to={subitem.path}
                             key={subitem.name}
-                            className={`block px-4 py-2 rounded-md hover:bg-green-700`}
+                            className={`block px-4 py-2 rounded-md hover:bg-primary-hover`}
                             onClick={() => {
                               window.scrollTo(0, 0); // Scroll to top
                             }}
@@ -120,7 +120,7 @@ export const Header = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Visit TEMPO ABA on Instagram"
-                    className="text-white hover:text-opacity-80"
+                    className="text-on-dark hover:text-on-dark-soft"
                   >
                     <FaInstagram size={20} />
                   </a>
@@ -129,7 +129,7 @@ export const Header = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Visit TEMPO ABA on TikTok"
-                    className="text-white hover:text-opacity-80"
+                    className="text-on-dark hover:text-on-dark-soft"
                   >
                     <FaTiktok size={20} />
                   </a>
@@ -163,7 +163,7 @@ export const Header = () => {
         </AppBar>
 
         {/* Mobile Menu */}
-        <div className={`${isMobileMenuOpen ? "block" : "hidden"} bg-green-700 p-4 md:hidden`}>
+        <div className={`${isMobileMenuOpen ? "block" : "hidden"} bg-primary p-4 md:hidden`}>
           {content.header.navItems.map((item) =>
             item.submenu ? (
               <div key={item.name}>
@@ -225,7 +225,7 @@ export const Header = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit TEMPO ABA on Instagram"
-              className="text-white hover:text-opacity-80"
+              className="text-on-dark hover:text-on-dark-soft"
             >
               <FaInstagram size={22} />
             </a>
@@ -234,7 +234,7 @@ export const Header = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit TEMPO ABA on TikTok"
-              className="text-white hover:text-opacity-80"
+              className="text-on-dark hover:text-on-dark-soft"
             >
               <FaTiktok size={22} />
             </a>

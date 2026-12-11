@@ -8,7 +8,7 @@ export const RelatedPages = ({ paths }: { paths: string[] }) => {
   return (
     <nav aria-labelledby="related-pages-heading" className="max-w-3xl mx-auto my-12 px-4">
       <div className="bg-white rounded-xl p-6 shadow-sm">
-        <h2 id="related-pages-heading" className="text-xl font-bold text-green-950 mb-3">
+        <h2 id="related-pages-heading" className="text-xl font-bold text-heading mb-3">
           Related pages
         </h2>
         <ul className="space-y-2">
@@ -17,7 +17,7 @@ export const RelatedPages = ({ paths }: { paths: string[] }) => {
               <Link
                 to={path}
                 onClick={() => window.scrollTo(0, 0)}
-                className="text-blue-900 underline font-semibold"
+                className="text-link underline font-semibold hover:text-link-hover"
               >
                 {staticRoutes[path].title}
               </Link>

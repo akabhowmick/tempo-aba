@@ -5,7 +5,7 @@ import { ContactForm } from "../Pages/ContactPage/ContactForm";
 type InquiryType = "parent" | "career";
 
 const choiceButtonStyles =
-  "flex-1 px-6 py-8 text-lg font-semibold text-green-900 bg-white border-2 border-green-800 rounded-xl transition-all duration-200 hover:bg-green-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-700";
+  "flex-1 px-6 py-8 text-lg font-semibold text-primary bg-transparent border-2 border-primary rounded-xl transition-all duration-200 hover:bg-surface-alt";
 
 export const ContactInfoBox = () => {
   const [inquiryType, setInquiryType] = useState<InquiryType | null>(null);
@@ -13,7 +13,7 @@ export const ContactInfoBox = () => {
   if (!inquiryType) {
     return (
       <div className="max-w-3xl mx-auto my-12 sm:mt-16 text-center">
-        <h2 className="text-2xl font-bold text-green-950 mb-8">What brings you here today?</h2>
+        <h2 className="text-2xl font-bold text-heading mb-8">What brings you here today?</h2>
         <div className="flex flex-col sm:flex-row gap-6 justify-center">
           <button
             type="button"
@@ -39,7 +39,7 @@ export const ContactInfoBox = () => {
       <button
         type="button"
         onClick={() => setInquiryType(null)}
-        className="text-green-900 font-semibold underline hover:text-opacity-80"
+        className="text-link font-semibold underline hover:text-link-hover"
       >
         ‹ Choose a different option
       </button>

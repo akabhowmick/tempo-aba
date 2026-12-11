@@ -56,6 +56,7 @@ module.exports = {
       scrim: v("scrim"),
     },
     extend: {
+      borderColor: { DEFAULT: "var(--color-divider)" },
       boxShadow: {
         DEFAULT: "var(--shadow-soft)",
         sm: "var(--shadow-soft)",

@@ -45,3 +45,14 @@
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
+/* react-vertical-timeline-component ships its own white line and gray/black shadows: use the tokens */
+.vertical-timeline::before {
+  background: var(--color-sage); /* decorative line, carries no text */
+}
+.vertical-timeline-element-content {
+  box-shadow: var(--shadow-soft);
+}
+.vertical-timeline-element-icon {
+  box-shadow: 0 0 0 4px var(--color-surface), var(--shadow-soft);
+}

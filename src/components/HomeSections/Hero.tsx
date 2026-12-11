@@ -4,7 +4,7 @@ import { commonStyles } from "../Shared/CommonStyles";
 
 export const Hero = () => {
   return (
-    <section className="overflow-hidden relative h-[70vh] md:h-[calc(100vh-80px)]">
+    <section className="on-dark overflow-hidden relative h-[70vh] md:h-[calc(100vh-80px)]">
       {/* The hero photo is the Largest Contentful Paint element: fetch it early, once per breakpoint */}
       <Head>
         <link
@@ -23,7 +23,7 @@ export const Hero = () => {
         />
       </Head>
       <div
-        className="absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col text-white p-4 [text-shadow:0_2px_8px_rgba(0,0,0,0.55)]"
+        className="absolute inset-0 z-10 bg-[image:var(--gradient-hero)] flex flex-col text-white p-4 [text-shadow:var(--text-shadow-on-photo)]"
         role="banner"
         aria-label="Welcome to TEMPO ABA"
       >
@@ -49,7 +49,7 @@ export const Hero = () => {
             <a
               href="/about/methods"
               aria-label="Learn more about TEMPO ABA's methods and approach"
-              className={`${commonStyles.button} mt-6 focus:outline-none focus:ring-4 focus:ring-white focus:ring-offset-2`}
+              className={`${commonStyles.button} mt-6`}
             >
               Learn More About Us!
             </a>

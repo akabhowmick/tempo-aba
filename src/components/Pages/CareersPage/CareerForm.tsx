@@ -1,6 +1,7 @@
 import { useState, FormEvent } from "react";
 import { emailSetUp } from "../../../data/content";
 import { SectionTitle } from "../../Shared/CommonSections";
+import { FieldError, StatusMessage } from "../../Shared/Messages";
 
 interface FormErrors {
   name?: string;
@@ -17,11 +18,11 @@ export const CareerForm = (): JSX.Element => {
   const formContainerStyles: string = "mt-6 overflow-hidden bg-white rounded-xl";
   const formContentStyles: string = "px-6 py-12 sm:p-12";
   const inputStyles: string =
-    "block w-full px-4 py-4 text-black placeholder-white-500 transition-all duration-200 bg-white border border-white-200 rounded-md focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-800 caret-green-800";
+    "block w-full px-4 py-4 text-text transition-all duration-200 bg-white border border-input-border rounded-md caret-deep-sage";
   const inputErrorStyles: string =
-    "block w-full px-4 py-4 text-black placeholder-white-500 transition-all duration-200 bg-white border-2 border-red-500 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 caret-green-800";
+    "block w-full px-4 py-4 text-text transition-all duration-200 bg-white border-2 border-error rounded-md caret-deep-sage";
   const buttonStyles: string =
-    "inline-flex cursor-pointer items-center justify-center w-full px-4 py-4 mt-2 text-base font-semibold text-green-900 transition-all duration-200 bg-green-800 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-700 hover:bg-green-700";
+    "inline-flex cursor-pointer items-center justify-center w-full px-4 py-4 mt-2 text-base font-semibold text-on-primary transition-all duration-200 bg-primary border border-transparent rounded-md hover:bg-primary-hover";
 
   const validateForm = (formData: FormData): FormErrors => {
     const newErrors: FormErrors = {};
@@ -80,17 +81,12 @@ export const CareerForm = (): JSX.Element => {
         <SectionTitle title="Reach out to us!" />
 
         {/* Form status announcement for screen readers */}
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className={
-            formStatus.includes("error") || formStatus.includes("fix")
-              ? "text-red-600 text-center mb-4 font-semibold"
-              : "text-green-700 text-center mb-4 font-semibold"
-          }
-        >
-          {formStatus && <p>{formStatus}</p>}
+        <div role="status" aria-live="polite" aria-atomic="true" className="mb-4 flex justify-center font-semibold">
+          {formStatus && (
+            <StatusMessage isError={formStatus.includes("error") || formStatus.includes("fix")}>
+              {formStatus}
+            </StatusMessage>
+          )}
         </div>
 
         <form
@@ -105,9 +101,9 @@ export const CareerForm = (): JSX.Element => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-6">
             {/* Name field */}
             <div>
-              <label htmlFor="name" className="text-base font-medium text-green-900">
+              <label htmlFor="name" className="text-base font-medium text-heading">
                 Your Name{" "}
-                <span className="text-red-600" aria-label="required">
+                <span className="text-error" aria-label="required">
                   *
                 </span>
               </label>
@@ -126,17 +122,15 @@ export const CareerForm = (): JSX.Element => {
                 />
               </div>
               {errors.name && (
-                <p id="name-error" className="mt-2 text-sm text-red-600" role="alert">
-                  {errors.name}
-                </p>
+                <FieldError id="name-error">{errors.name}</FieldError>
               )}
             </div>
 
             {/* Email field */}
             <div>
-              <label htmlFor="email" className="text-base font-medium text-green-900">
+              <label htmlFor="email" className="text-base font-medium text-heading">
                 Email Address{" "}
-                <span className="text-red-600" aria-label="required">
+                <span className="text-error" aria-label="required">
                   *
                 </span>
               </label>
@@ -155,17 +149,15 @@ export const CareerForm = (): JSX.Element => {
                 />
               </div>
               {errors.email && (
-                <p id="email-error" className="mt-2 text-sm text-red-600" role="alert">
-                  {errors.email}
-                </p>
+                <FieldError id="email-error">{errors.email}</FieldError>
               )}
             </div>
 
             {/* Phone field */}
             <div>
-              <label htmlFor="phone" className="text-base font-medium text-green-900">
+              <label htmlFor="phone" className="text-base font-medium text-heading">
                 Phone Number{" "}
-                <span className="text-red-600" aria-label="required">
+                <span className="text-error" aria-label="required">
                   *
                 </span>
               </label>
@@ -183,20 +175,18 @@ export const CareerForm = (): JSX.Element => {
                   className={errors.phone ? inputErrorStyles : inputStyles}
                 />
               </div>
-              <p id="phone-help" className="mt-1 text-sm text-green-900">
+              <p id="phone-help" className="mt-1 text-sm text-text-muted">
                 Format: (555) 123-4567 or 555-123-4567
               </p>
               {errors.phone && (
-                <p id="phone-error" className="mt-2 text-sm text-red-600" role="alert">
-                  {errors.phone}
-                </p>
+                <FieldError id="phone-error">{errors.phone}</FieldError>
               )}
             </div>
 
             {/* Message field */}
             <div className="sm:col-span-2">
-              <label htmlFor="message" className="text-base font-medium text-green-900">
-                Message <span className="text-green-900">(Optional)</span>
+              <label htmlFor="message" className="text-base font-medium text-heading">
+                Message <span className="text-text-muted">(Optional)</span>
               </label>
               <div className="mt-2.5 relative">
                 <textarea
@@ -208,15 +198,15 @@ export const CareerForm = (): JSX.Element => {
                   className={`${inputStyles} resize-y`}
                 ></textarea>
               </div>
-              <p id="message-help" className="mt-1 text-sm text-green-900">
+              <p id="message-help" className="mt-1 text-sm text-text-muted">
                 Share your experience and career goals
               </p>
             </div>
 
             {/* Resume Upload */}
             <div className="sm:col-span-2">
-              <label htmlFor="resume" className="text-base font-medium text-green-900">
-                Upload Your Resume <span className="text-green-900">(Optional, PDF only)</span>
+              <label htmlFor="resume" className="text-base font-medium text-heading">
+                Upload Your Resume <span className="text-text-muted">(Optional, PDF only)</span>
               </label>
               <div className="mt-2.5 relative">
                 <input
@@ -229,21 +219,19 @@ export const CareerForm = (): JSX.Element => {
                   className={errors.resume ? inputErrorStyles : inputStyles}
                 />
               </div>
-              <p id="resume-help" className="mt-1 text-sm text-green-900">
+              <p id="resume-help" className="mt-1 text-sm text-text-muted">
                 PDF format only, maximum 5MB
               </p>
               {errors.resume && (
-                <p id="resume-error" className="mt-2 text-sm text-red-600" role="alert">
-                  {errors.resume}
-                </p>
+                <FieldError id="resume-error">{errors.resume}</FieldError>
               )}
             </div>
 
             {/* Cover Letter Upload */}
             <div className="sm:col-span-2">
-              <label htmlFor="coverLetter" className="text-base font-medium text-green-900">
+              <label htmlFor="coverLetter" className="text-base font-medium text-heading">
                 Upload Your Cover Letter{" "}
-                <span className="text-green-900">(Optional, PDF only)</span>
+                <span className="text-text-muted">(Optional, PDF only)</span>
               </label>
               <div className="mt-2.5 relative">
                 <input
@@ -260,13 +248,11 @@ export const CareerForm = (): JSX.Element => {
                   className={errors.coverLetter ? inputErrorStyles : inputStyles}
                 />
               </div>
-              <p id="cover-letter-help" className="mt-1 text-sm text-green-900">
+              <p id="cover-letter-help" className="mt-1 text-sm text-text-muted">
                 PDF format only, maximum 5MB
               </p>
               {errors.coverLetter && (
-                <p id="cover-letter-error" className="mt-2 text-sm text-red-600" role="alert">
-                  {errors.coverLetter}
-                </p>
+                <FieldError id="cover-letter-error">{errors.coverLetter}</FieldError>
               )}
             </div>
 

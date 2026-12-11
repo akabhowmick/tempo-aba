@@ -27,4 +27,10 @@ export const theme = createTheme({
     text: { primary: token("dark-gray"), secondary: token("gray-muted") },
     background: { default: token("warm-ivory"), paper: token("white") },
   },
+  components: {
+    // The FAQ chevrons default to a translucent black; make them the brand color
+    MuiAccordionSummary: {
+      styleOverrides: { expandIconWrapper: { color: token("deep-sage") } },
+    },
+  },
 });

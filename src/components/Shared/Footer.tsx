@@ -6,10 +6,10 @@ const TIKTOK_URL = "https://www.tiktok.com/@tempo.aba";
 
 export const Footer = () => {
   const aClasses =
-    "text-md text-white transition-all duration-200 hover:text-opacity-80 focus:text-opacity-80 cursor-pointer";
+    "text-md text-on-dark underline transition-all duration-200 hover:text-on-dark-soft cursor-pointer";
 
   return (
-    <footer className="py-10 bg-green-900 sm:pt-16 lg:pt-24">
+    <footer className="on-dark py-10 bg-primary sm:pt-16 lg:pt-24">
       <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
         <div className="grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4 md:gap-x-12">
           {/* Company */}
@@ -88,7 +88,7 @@ export const Footer = () => {
           </div>
         </div>
 
-        <hr className="mt-16 mb-10 border-white-800" />
+        <hr className="mt-16 mb-10 border-divider-on-dark" />
 
         <div className="flex flex-wrap items-center gap-4">
           <img
@@ -103,7 +103,7 @@ export const Footer = () => {
 
           <p className="w-full mt-8 text-sm text-center text-white md:mt-0 md:w-auto md:order-2">
             © Copyright 2025, TEMPO ABA. Site made by{" "}
-            <a href="http://akashbhowmick.com" aria-label={`Navigate to Website Designer's page`}>
+            <a className="underline hover:text-on-dark-soft" href="http://akashbhowmick.com" aria-label={`Navigate to Website Designer's page`}>
               AKA Code
             </a>
           </p>
@@ -114,7 +114,7 @@ export const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit TEMPO ABA on Instagram"
-              className="text-white hover:text-opacity-80"
+              className="text-on-dark hover:text-on-dark-soft"
             >
               <FaInstagram size={22} />
             </a>
@@ -123,7 +123,7 @@ export const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit TEMPO ABA on TikTok"
-              className="text-white hover:text-opacity-80"
+              className="text-on-dark hover:text-on-dark-soft"
             >
               <FaTiktok size={22} />
             </a>
