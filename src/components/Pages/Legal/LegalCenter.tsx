@@ -7,7 +7,6 @@ export const LegalCenter = () => {
     <>
       <PageIntro
         pageBannerInfo={{
-          eyebrow: "Legal",
           title: "Legal and Privacy Center",
           subtitle:
             "These documents explain how Tempo handles privacy, communication, accessibility, and use of our website. We know legal language can feel complicated, so we have tried to keep things clear. If anything here raises a question, please reach out to our team any time.",
@@ -27,7 +26,7 @@ export const LegalCenter = () => {
                   <p className="mt-3 text-small text-muted">{doc.shortDescription}</p>
                   <p className="mt-4 text-caption text-muted">Last updated: {doc.lastUpdated}</p>
                   <span className="arrow-link mt-4">
-                    <span className="link-u">Read</span>
+                    <span className="sr-only">Read {doc.title}</span>
                     <Arrow />
                   </span>
                 </Link>

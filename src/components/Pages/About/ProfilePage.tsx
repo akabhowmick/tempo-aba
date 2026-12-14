@@ -15,7 +15,7 @@ export const ProfilePage = () => {
   return (
     <>
       {/* Breadcrumb (Home / Who we are / Name) comes from the route registry inside PageIntro */}
-      <PageIntro pageBannerInfo={{ eyebrow: profile.title, title: profile.name, subtitle: "" }} />
+      <PageIntro pageBannerInfo={{ title: profile.name, subtitle: profile.title }} />
 
       <section className="section" aria-label={`About ${profile.name}`}>
         <div className="wrap grid gap-12 md:grid-cols-12 md:gap-16">

@@ -38,8 +38,9 @@ const TeamBioCard = ({
       />
     </div>
     <div>
-      <h3 className="text-h3">{name}</h3>
-      <p className="mt-1 text-small text-muted">{credentials.trim()}</p>
+      <h3 className="text-h3">
+        {name} - <span className="text-small font-normal text-muted">{credentials}</span>
+      </h3>
       <p className="mt-3 font-semibold">{title}</p>
       <p className="mt-3 text-small text-muted">{truncateText(bio, 250)}</p>
       <Link
@@ -49,7 +50,7 @@ const TeamBioCard = ({
           window.scrollTo(0, 0); // Scroll to top
         }}
       >
-        <span className="link-u">Learn more about {name.split(" ")[0]}</span>
+        <span className="link-u">Learn More about {name.split(" ")[0]}</span>
         <Arrow />
       </Link>
     </div>

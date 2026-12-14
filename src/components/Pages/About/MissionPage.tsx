@@ -31,7 +31,7 @@ export const MissionPage: React.FC = () => {
 
       <section className="section section--green" aria-labelledby="principles-title">
         <div className="wrap">
-          <SectionHead no="01" id="principles-title" title={missionContent.guidingPrinciple.title.replace(/:$/, "")} />
+          <SectionHead no="01" id="principles-title" title={missionContent.guidingPrinciple.title} />
           <ul className="mt-14 grid gap-x-16 md:mt-20 md:grid-cols-2">
             {missionContent.guidingPrinciple.principles.map((principle) => (
               <li key={principle.title} className="rule-strong flex items-start gap-6 py-10">

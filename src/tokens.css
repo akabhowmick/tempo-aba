@@ -99,11 +99,17 @@
   --gutter-md:2.5rem;            /* 40px from 768px */
   --section-pad:5rem;            /* 80px phone */
   --section-pad-md:9rem;         /* 144px from 768px */
-  --header-h:68px;
-  --header-h-md:84px;
+  --space-header-gap:2rem;       /* breathing room between the header and the first thing under it */
   --radius:0;                    /* square corners everywhere: buttons, cards, inputs, photos */
   --edge:1px;                    /* hairline thickness */
+  --header-height:4.25rem;        /* 68px minimum bar height. rem, so it grows with text size */
+  --header-clearance:max(var(--header-height),var(--header-height-live,0px));   /* the larger of the token and the bar as rendered (Header.tsx sets --header-height-live) */
+}
+@media (min-width:768px){
+  :root{--header-height:5.25rem;}   /* 84px */
+}
 
+:root{
   /* ================================================================================================
      SITE-SPECIFIC: tempo-aba. Tokens below exist only on this site. Do not copy them to tempo-academy.
      This site has a hero photo with white text on it; the academy does not (or tunes its own overlay).

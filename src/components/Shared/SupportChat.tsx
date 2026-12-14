@@ -179,7 +179,7 @@ export default function SupportChat() {
       {/* Modal overlay + dialog */}
       {open && (
         <div
-          aria-hidden="false"
+          role="presentation"
           className="fixed inset-0 z-50 flex items-center justify-center bg-scrim"
           onMouseDown={(e) => {
             // click outside closes

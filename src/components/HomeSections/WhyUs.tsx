@@ -44,7 +44,7 @@ export const WhyUs = () => {
   return (
     <section className="section section--green" aria-labelledby="focus-title">
       <div className="wrap">
-        <SectionHead no="03" label="What we do" id="focus-title" title="Focus Areas" />
+        <SectionHead no="03" id="focus-title" title="Focus Areas" />
         <ul className="mt-14 grid md:mt-20 md:grid-cols-2 lg:grid-cols-3">
           {contentData.map((item, i) => (
             <li

@@ -280,25 +280,24 @@ export const servicesData = {
 };
 
 export const pageBanners = {
-  mission: { eyebrow: "About us", title: "Our Mission", subtitle: "" },
+  mission: { eyebrow: "About Us", title: "Our Mission", subtitle: "" },
   members: {
-    eyebrow: "About us",
+    eyebrow: "About Us",
     title: "Who we are",
     subtitle: "Welcome to TEMPO ABA Services, where compassion meets expertise.",
   },
   methods: {
-    eyebrow: "About us",
+    eyebrow: "About Us",
     title: "Approach and process",
     subtitle: "Learn about our process",
   },
-  services: { eyebrow: "Our offerings", title: "Services", subtitle: "" },
+  services: { title: "Services", subtitle: "Our offerings" },
   contact: {
-    eyebrow: "Get in touch",
     title: "Contact Us",
     subtitle:
       "Get in touch about services for your child, or explore career opportunities with us.",
   },
-  aba: { eyebrow: "About us", title: "ABA and autism ", subtitle: "" },
+  aba: { eyebrow: "About Us", title: "ABA and autism ", subtitle: "" },
   faq: { eyebrow: "Resources", title: "Frequently Asked Questions", subtitle: "" },
   insurance: { eyebrow: "Resources", title: "Insurance", subtitle: "" },
   abaResources: {

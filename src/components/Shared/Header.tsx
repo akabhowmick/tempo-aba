@@ -25,6 +25,8 @@ export const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
 
   // Close menus after navigating.
   useEffect(() => {
@@ -32,12 +34,54 @@ export const Header = () => {
     setOpenSub(null);
   }, [pathname]);
 
-  // Escape closes whatever is open; a click outside the desktop nav closes its dropdown.
+  // Publish the header's rendered height so the hero (and scroll-padding) clear it at any text size or zoom.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const write = () => root.style.setProperty("--header-height-live", `${el.getBoundingClientRect().height}px`);
+    write();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(write);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Escape closes whatever is open and hands focus back to what opened it. Tab is trapped inside the
+  // header while the mobile menu is open. A click outside the desktop nav closes its dropdown.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setOpenSub(null);
-      setMenuOpen(false);
+      if (e.key === "Escape") {
+        if (menuOpen) {
+          setMenuOpen(false);
+          setOpenSub(null);
+          menuBtnRef.current?.focus();
+        } else if (openSub) {
+          const trigger = navRef.current?.querySelector<HTMLElement>(`[aria-controls="menu-${openSub.replace(/\W+/g, "-")}"]`);
+          setOpenSub(null);
+          trigger?.focus();
+        }
+        return;
+      }
+      if (e.key === "Tab" && menuOpen && headerRef.current) {
+        const items = Array.from(
+          headerRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+        ).filter((n) => n.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (!headerRef.current.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     const onDown = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenSub(null);
@@ -48,7 +92,7 @@ export const Header = () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onDown);
     };
-  }, []);
+  }, [menuOpen, openSub]);
 
   const go = () => window.scrollTo(0, 0);
   const isCurrent = (path?: string) => (path && pathname.replace(/\/$/, "") === path ? ("page" as const) : undefined);
@@ -61,7 +105,7 @@ export const Header = () => {
 
   return (
     <>
-      <header className={headerClass}>
+      <header ref={headerRef} className={headerClass}>
         <div className="wrap header-row">
           <Link to="/" className="wordmark" aria-label={content.header.logoAlt} onClick={go}>
             <img src={content.header.siteLogo2} alt="" width={40} height={40} />
@@ -111,10 +155,10 @@ export const Header = () => {
                 </Link>
               ),
             )}
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on Instagram" className="icon-btn">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on Instagram (opens in new tab)" className="icon-btn">
               <FaInstagram size={20} aria-hidden="true" />
             </a>
-            <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on TikTok" className="icon-btn -ml-4">
+            <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on TikTok (opens in new tab)" className="icon-btn">
               <FaTiktok size={19} aria-hidden="true" />
             </a>
             <Link to="/contact" className="btn btn-header" onClick={go}>
@@ -127,6 +171,7 @@ export const Header = () => {
             <button
               type="button"
               id="menu"
+              ref={menuBtnRef}
               className="icon-btn"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
@@ -150,13 +195,11 @@ export const Header = () => {
         {menuOpen && (
           <div id="mobile-menu" className="mobile-menu lg:hidden">
             <ul>
-              {content.header.navItems.map((item, i) => {
-                const no = String(i + 1).padStart(2, "0");
+              {content.header.navItems.map((item) => {
                 if (!item.submenu) {
                   return (
                     <li key={item.name}>
                       <Link to={item.path} className="item" aria-current={isCurrent(item.path)} onClick={go}>
-                        <span className="no" aria-hidden="true">{no}</span>
                         <span>{item.name}</span>
                       </Link>
                     </li>
@@ -172,7 +215,6 @@ export const Header = () => {
                       aria-controls={`m-${item.name.replace(/\W+/g, "-")}`}
                       onClick={() => setOpenSub(open ? null : item.name)}
                     >
-                      <span className="no" aria-hidden="true">{no}</span>
                       <span className="flex-1">{item.name}</span>
                       <span className={`self-center transition-transform ${open ? "rotate-180" : ""}`}>
                         <Chevron />
@@ -197,10 +239,10 @@ export const Header = () => {
               <Link to="/contact" className="btn btn-primary" onClick={go}>
                 Contact Us
               </Link>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on Instagram" className="icon-btn text-ink">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on Instagram (opens in new tab)" className="icon-btn text-ink">
                 <FaInstagram size={22} aria-hidden="true" />
               </a>
-              <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on TikTok" className="icon-btn text-ink">
+              <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on TikTok (opens in new tab)" className="icon-btn text-ink">
                 <FaTiktok size={21} aria-hidden="true" />
               </a>
             </div>

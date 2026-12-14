@@ -79,7 +79,7 @@ export const ABAResourcesPage = () => {
                     <h2 className="text-h3">{resource.name}</h2>
                     <p className="mt-3 text-small text-muted">{resource.description}</p>
                     <span className="arrow-link mt-4">
-                      <span className="link-u">Visit website<span className="sr-only"> (opens in new tab)</span></span>
+                      <span className="sr-only">Visit website (opens in new tab)</span>
                       <Arrow />
                     </span>
                   </div>

@@ -33,9 +33,8 @@ export const Hero = () => {
       </picture>
       <div className="hero-tint" aria-hidden="true" />
 
-      <div className="wrap relative w-full pb-20 pt-40 md:pb-24">
-        <p className="eyebrow-caps fade-up uppercase">ABA therapy · New York</p>
-        <h1 id="hero-title" className="fade-up mt-5" style={{ animationDelay: ".15s" }}>
+      <div className="wrap relative w-full pb-20 md:pb-24">
+        <h1 id="hero-title" className="fade-up" style={{ animationDelay: ".15s" }}>
           Discover your TEMPO
         </h1>
         <p className="hero-lead fade-up mt-6" style={{ animationDelay: ".3s" }}>
@@ -49,9 +48,6 @@ export const Hero = () => {
           >
             Learn More About Us!
             <Arrow />
-          </Link>
-          <Link to="/contact" className="btn btn-outline">
-            Contact Us
           </Link>
         </div>
       </div>

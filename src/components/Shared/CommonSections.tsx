@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FaExclamationCircle } from "react-icons/fa";
-import { breadcrumbTrail, resolveRoute } from "../../seo/routes";
+import { resolveRoute } from "../../seo/routes";
 
 /** Thin arrow used inside buttons and text links. Decorative. */
 export const Arrow = () => (
@@ -58,11 +58,23 @@ interface PageBanner {
   eyebrow?: string;
 }
 
+/** Pages that live under a real parent page. Names are strings already on the site (nav item, page title). */
+const parentOf = (path: string): { name: string; path: string } | undefined =>
+  path.startsWith("/about/members/")
+    ? { name: "Who we are", path: "/about/members" }
+    : path.startsWith("/legal/")
+      ? { name: "Legal and Privacy Center", path: "/legal" }
+      : undefined;
+
 /** Intro band at the top of every inner page: breadcrumb, italic eyebrow, H1 (about 64px) and lead. */
 export const PageIntro = ({ pageBannerInfo }: { pageBannerInfo: PageBanner }) => {
   const { title, subtitle, eyebrow } = pageBannerInfo;
   const { pathname } = useLocation();
-  const trail = breadcrumbTrail(resolveRoute(pathname)?.path ?? pathname);
+  const route = resolveRoute(pathname);
+  const parent = route ? parentOf(route.path) : undefined;
+  const trail = route
+    ? [{ name: "Home", path: "/" }, ...(parent ? [parent] : []), { name: title.trim(), path: route.path }]
+    : [];
   return (
     <div className="page-intro">
       <div className="wrap">

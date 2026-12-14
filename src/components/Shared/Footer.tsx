@@ -75,10 +75,10 @@ export const Footer = () => (
           </a>
         </p>
         <div className="flex items-center gap-5">
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on Instagram">
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on Instagram (opens in new tab)">
             <FaInstagram size={22} aria-hidden="true" />
           </a>
-          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on TikTok">
+          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on TikTok (opens in new tab)">
             <FaTiktok size={21} aria-hidden="true" />
           </a>
         </div>
