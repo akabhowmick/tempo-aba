@@ -1,58 +1,43 @@
 import { Link } from "react-router-dom";
 import { content } from "../../data/content";
+import { NumLabel } from "../Shared/CommonSections";
 
 export const FollowUp = () => {
   const resourceCards = [
-    {
-      image: content.resources.image1,
-      text: content.resources.text1,
-    },
-    {
-      image: content.resources.image2,
-      text: content.resources.text2,
-    },
+    { image: content.resources.image1, text: content.resources.text1 },
+    { image: content.resources.image2, text: content.resources.text2 },
   ];
 
   return (
-    <div className="font-roboto flex items-center justify-center my-10 p-4">
-      <div className="bg-white rounded-lg shadow-lg p-8 max-w-6xl w-full">
-        {/* Grid Container */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {resourceCards.map((card, index) => (
-            <div key={index} className="flex flex-col h-full">
-              <div className="relative mb-6">
+    <section className="section section--ivory" aria-label="Resources and our process">
+      <div className="wrap">
+        <NumLabel no="02">Learn more</NumLabel>
+        <div className="mt-12 grid gap-14 md:grid-cols-2 md:gap-16">
+          {resourceCards.map((card) => (
+            <div key={card.text.title} className="flex h-full flex-col">
+              <div className="photo aspect-[4/3]">
                 <img
                   alt={card.image.alt}
                   loading="lazy"
                   decoding="async"
                   width={card.image.width}
                   height={card.image.height}
-                  className="w-full h-64 md:h-80 object-cover rounded-lg"
                   src={card.image.src}
                 />
               </div>
-              <div className="text-center flex flex-col flex-grow">
-                <h2 className="text-3xl font-bold mb-4 text-green-800">
-                  {card.text.title}
-                </h2>
-                <p className="text-lg mb-6 text-left text-gray-700 flex-grow">
-                  {card.text.description}
-                </p>
-                <Link
-                  to={card.text.link}
-                  onClick={() => {
-                    window.scrollTo(0, 0);
-                  }}
-                >
-                  <button className="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded w-full transition-colors">
+              <div className="rule-strong mt-8 flex flex-1 flex-col pt-8">
+                <h2 className="text-h3">{card.text.title}</h2>
+                <p className="mt-4 flex-1 text-body">{card.text.description}</p>
+                <div className="mt-8">
+                  <Link to={card.text.link} className="btn btn-outline" onClick={() => window.scrollTo(0, 0)}>
                     {card.text.buttonText}
-                  </button>
-                </Link>
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };

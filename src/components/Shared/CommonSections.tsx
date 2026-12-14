@@ -1,66 +1,100 @@
-import { commonStyles } from "../Shared/CommonStyles";
+import type { ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { FaExclamationCircle } from "react-icons/fa";
+import { breadcrumbTrail, resolveRoute } from "../../seo/routes";
 
-export const SectionTitle = ({ title }: { title: string }) => {
-  return (
-    <div className="text-center mb-8">
-      <div className=" inline-block px-4 py-2 rounded">
-        <h2 className="text-4xl font-bold text-green-950">{title}</h2>
-      </div>
-    </div>
-  );
-};
+/** Thin arrow used inside buttons and text links. Decorative. */
+export const Arrow = () => (
+  <svg className="arrow" viewBox="0 0 18 10" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
+    <path d="M0 5h16M12 1l4 4-4 4" />
+  </svg>
+);
 
-interface pageBannerInfoType {
-  alt: string;
-  src: string;
+/**
+ * Small tracked label above a section title: "01 ── Services".
+ * The number is decorative sequence, not data, so it is hidden from screen readers.
+ */
+export const NumLabel = ({ no, children }: { no: string; children?: ReactNode }) => (
+  <p className="num-label">
+    <span className="no" aria-hidden="true">
+      {no}
+    </span>
+    <span className="dash" aria-hidden="true" />
+    {children && <span>{children}</span>}
+  </p>
+);
+
+/** Section heading block: numbered label, optional italic eyebrow, H2, optional lead. */
+export const SectionHead = ({
+  no,
+  label,
+  eyebrow,
+  title,
+  lead,
+  id,
+  className = "",
+}: {
+  no?: string;
+  label?: string;
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  id?: string;
+  className?: string;
+}) => (
+  <div className={className}>
+    {no && <NumLabel no={no}>{label}</NumLabel>}
+    {eyebrow && <p className={`eyebrow ${no ? "mt-8" : ""}`}>{eyebrow}</p>}
+    <h2 id={id} className={`text-h2 ${eyebrow || no ? "mt-3" : ""}`}>
+      {title}
+    </h2>
+    {lead && <p className="mt-6 max-w-[46ch] text-lead">{lead}</p>}
+  </div>
+);
+
+interface PageBanner {
   title: string;
   subtitle: string;
+  eyebrow?: string;
 }
 
-export const SubPageTitle = ({ pageBannerInfo }: { pageBannerInfo: pageBannerInfoType }) => {
-  const { src, title, subtitle } = pageBannerInfo;
-
+/** Intro band at the top of every inner page: breadcrumb, italic eyebrow, H1 (about 64px) and lead. */
+export const PageIntro = ({ pageBannerInfo }: { pageBannerInfo: PageBanner }) => {
+  const { title, subtitle, eyebrow } = pageBannerInfo;
+  const { pathname } = useLocation();
+  const trail = breadcrumbTrail(resolveRoute(pathname)?.path ?? pathname);
   return (
-    <div className="relative">
-      <img alt="" width={1200} height={800} className="w-full h-64 object-cover opacity-75" src={src} />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/60" />
-      <div className="absolute inset-0 flex flex-col items-center justify-end text-white">
-        <h1 className="text-4xl text-center font-bold p-2">{title}</h1>
-        <p className="text-lg text-center pb-4">{subtitle}</p>
+    <div className="page-intro">
+      <div className="wrap">
+        {trail.length > 1 && (
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <ol>
+              {trail.map((item, i) =>
+                i === trail.length - 1 ? (
+                  <li key={item.path}>
+                    <span aria-current="page">{item.name}</span>
+                  </li>
+                ) : (
+                  <li key={item.path}>
+                    <Link to={item.path}>{item.name}</Link>
+                  </li>
+                ),
+              )}
+            </ol>
+          </nav>
+        )}
+        {eyebrow && <p className={`eyebrow ${trail.length > 1 ? "mt-8" : ""}`}>{eyebrow}</p>}
+        <h1 className={`text-h1 ${eyebrow ? "mt-3" : "mt-8"} max-w-[18ch]`}>{title.trim()}</h1>
+        {subtitle && <p className="mt-6 max-w-[46ch] text-lead">{subtitle}</p>}
       </div>
     </div>
   );
 };
 
-export const PageTitle = ({
-  title,
-  content,
-  imageUrl,
-}: {
-  title: string;
-  content?: string;
-  imageUrl: string;
-}) => {
-  return (
-    <section
-      className={`${commonStyles.section} relative`}
-      // style={{ height: "calc(100vh - 64px)" }}
-    >
-      <div
-        className={`absolute inset-0 z-10 flex flex-col justify-end items-center bg-black bg-opacity-50 text-white p-4`}
-      >
-        <div className="text-center">
-          <h1 className={`${commonStyles.heading} text-4xl md:text-6xl`}>{title}</h1>
-          <p className={`${commonStyles.paragraph} mt-4`}>{content}</p>
-        </div>
-      </div>
-
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${imageUrl})` }}
-      />
-
-      <div className="relative h-full w-full" />
-    </section>
-  );
-};
+/** Inline form error: icon + message, so the error never relies on color alone. */
+export const FieldError = ({ id, children }: { id: string; children: ReactNode }) => (
+  <p id={id} className="field-error" role="alert">
+    <FaExclamationCircle aria-hidden="true" className="mt-1 shrink-0" />
+    <span>{children}</span>
+  </p>
+);

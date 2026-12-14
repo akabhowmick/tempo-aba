@@ -14,7 +14,6 @@ import cesiaImage from "../assets/siteImages/members/cesia.webp";
 import jordanImage from "../assets/siteImages/members/jordan.jpg";
 
 import resourceImage1 from "../assets/siteImages/new/tempo_free_parent_resources.png";
-import backgroundImage from "../assets/siteImages/sitebg.webp";
 
 import servicePageImage1 from "../assets/siteImages/home/IMG_5459.webp";
 import homeAbaImage from "../assets/siteImages/new/image1.jpg";
@@ -24,8 +23,6 @@ import servicePageImage4 from "../assets/siteImages/members/members-2.webp";
 import servicePageImage5 from "../assets/siteImages/home/service5.jpeg";
 import servicePageImage6 from "../assets/siteImages/home/service6.jpeg";
 
-import banner1 from "../assets/siteImages/banners/banner1.webp";
-
 import ourProcessImage from "../assets/siteImages/new/IMG_9025.webp";
 // import banner2 from "../assets/siteImages/banner2.jpg";
 
@@ -34,7 +31,6 @@ type NavMenuItem = { name: string; path?: undefined; submenu: { name: string; pa
 type NavItem = NavLinkItem | NavMenuItem;
 
 export const content = {
-  siteBG: backgroundImage,
   header: {
     siteLogo: logov1,
     siteLogo2: logov2,
@@ -94,7 +90,6 @@ export const content = {
           "Tailored ABA support in the comfort of your child’s home for effective skill generalization.",
         cardImage: serviceImage1,
         cardLink: "/services/home", // Link to the specific service page
-        cardGradient: "from-purple-500 to-transparent", // Custom gradient
       },
       {
         cardTitle: "Community Based ABA",
@@ -102,7 +97,6 @@ export const content = {
           "We integrate community outings into your child’s program to support real-world skill development.",
         cardImage: serviceImage2,
         cardLink: "/services/community", // Link to the specific service page
-        cardGradient: "from-blue-500 to-transparent", // Custom gradient
       },
       {
         cardTitle: "School-Based ABA",
@@ -110,7 +104,6 @@ export const content = {
           "We provide ABA services in schools to support your child’s success in the classroom.",
         cardImage: serviceImage3,
         cardLink: "/services/school", // Link to the specific service page
-        cardGradient: "from-green-700 to-transparent", // Custom gradient
       },
       // {
       //   cardTitle: "Center-Based ABA",
@@ -125,7 +118,6 @@ export const content = {
           "We integrate community outings into your child’s program to support real-world skill development.",
         cardImage: serviceImage5,
         cardLink: "/services/parentTraining", // Link to the specific service page
-        cardGradient: "from-orange-500 to-transparent", // Custom gradient
       },
       {
         cardTitle: "Transition to Adulthood",
@@ -133,14 +125,12 @@ export const content = {
           "We provide ABA services in schools to support your child’s success in the classroom.",
         cardImage: serviceImage6,
         cardLink: "/services/transition", // Link to the specific service page
-        cardGradient: "from-red-600 to-transparent", // Custom gradient
       },
       {
         cardTitle: "Behavioral Consultation",
         cardDescription: "Our clinics offer ABA therapy in a structured, professional setting.",
         cardImage: serviceImage7,
         cardLink: "/services/behavior", // Link to the specific service page
-        cardGradient: "from-purple-500 to-transparent", // Custom gradient
       },
     ],
   },
@@ -290,33 +280,29 @@ export const servicesData = {
 };
 
 export const pageBanners = {
-  mission: { alt: "missionImage", src: banner1, title: "Our Mission", subtitle: "" },
+  mission: { eyebrow: "About us", title: "Our Mission", subtitle: "" },
   members: {
-    alt: "membersImage",
-    src: banner1,
+    eyebrow: "About us",
     title: "Who we are",
     subtitle: "Welcome to TEMPO ABA Services, where compassion meets expertise.",
   },
   methods: {
-    alt: "methodsImage",
-    src: banner1,
+    eyebrow: "About us",
     title: "Approach and process",
     subtitle: "Learn about our process",
   },
-  services: { alt: "servicesImage", src: banner1, title: "Services", subtitle: "Our offerings" },
+  services: { eyebrow: "Our offerings", title: "Services", subtitle: "" },
   contact: {
-    alt: "contactImage",
-    src: banner1,
+    eyebrow: "Get in touch",
     title: "Contact Us",
     subtitle:
       "Get in touch about services for your child, or explore career opportunities with us.",
   },
-  aba: { alt: "abaImage", src: banner1, title: "ABA and autism ", subtitle: "" },
-  faq: { alt: "faqImage", src: banner1, title: "Frequently Asked Questions", subtitle: "" },
-  insurance: { alt: "insuranceImage", src: banner1, title: "Insurance", subtitle: "" },
+  aba: { eyebrow: "About us", title: "ABA and autism ", subtitle: "" },
+  faq: { eyebrow: "Resources", title: "Frequently Asked Questions", subtitle: "" },
+  insurance: { eyebrow: "Resources", title: "Insurance", subtitle: "" },
   abaResources: {
-    alt: "abaResourcesImage",
-    src: banner1,
+    eyebrow: "Resources",
     title: "Helpful Resources",
     subtitle: "",
   },

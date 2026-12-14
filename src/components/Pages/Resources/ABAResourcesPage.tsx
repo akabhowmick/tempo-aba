@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 // Import logos
@@ -8,7 +7,7 @@ import bacbLogo from "../../../assets/siteImages/resources/bacb.png";
 import naspLogo from "../../../assets/siteImages/resources/nasp.png";
 import usdepLogo from "../../../assets/siteImages/resources/usdep.png";
 import { ReviewedBy } from "../../Shared/ReviewedBy";
-import { SubPageTitle } from "../../Shared/CommonSections";
+import { Arrow, PageIntro } from "../../Shared/CommonSections";
 import { pageBanners } from "../../../data/content";
 
 // Resource data
@@ -52,47 +51,45 @@ const resources = [
 
 export const ABAResourcesPage = () => {
   return (
-    <div className="container mx-auto px-4 py-14">
-      <SubPageTitle pageBannerInfo={pageBanners.abaResources} />
-      {/* Flex container for cards, default to column on mobile */}
-      <ul className="flex flex-col space-y-8 py-8 md:space-y-0 md:flex-row md:flex-wrap gap-8 justify-center">
-        {resources.map((resource, index) => (
-          <motion.li
-            key={index}
-            className="relative border bg-white rounded-lg shadow-lg hover:bg-white flex flex-col md:flex-row md:w-full md:max-w-md" // Set max width for each card
-            whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.2)" }}
-            transition={{ duration: 0.3 }}
-          >
-            <Link
-              to={resource.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${resource.name} (opens in new tab)`}
-              className="flex-col justify-center items-center rounded-lg p-6 relative z-10"
-            >
-              {/* Logo */}
-              <img
-                src={resource.logo}
-                alt={`${resource.name} logo`}
-                loading="lazy"
-                decoding="async"
-                width={96}
-                height={96}
-                className="w-24 h-24 object-contain mb-4" // Add margin for spacing
-              />
-
-              {/* Resource Info */}
-              <div className="flex-1">
-                <h2 className="text-xl font-semibold mb-2">
-                  <p className="text-blue-800 hover:underline">{resource.name}</p>
-                </h2>
-                <p className="text-white">{resource.description}</p>
-              </div>
-            </Link>
-          </motion.li>
-        ))}
-      </ul>
-      <ReviewedBy name="TODO(reviewer name)" date="TODO(review date)" />
-    </div>
+    <>
+      <PageIntro pageBannerInfo={pageBanners.abaResources} />
+      <section className="section" aria-label="Helpful resources">
+        <div className="wrap">
+          <ul className="grid gap-x-12 md:grid-cols-2">
+            {resources.map((resource) => (
+              <li key={resource.name} className="rule-strong">
+                <Link
+                  to={resource.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full gap-6 py-10 text-ink no-underline hover:text-ink"
+                >
+                  <div className="photo h-24 w-24 shrink-0 bg-white">
+                    <img
+                      src={resource.logo}
+                      alt={`${resource.name} logo`}
+                      loading="lazy"
+                      decoding="async"
+                      width={96}
+                      height={96}
+                      className="!object-contain p-2"
+                    />
+                  </div>
+                  <div>
+                    <h2 className="text-h3">{resource.name}</h2>
+                    <p className="mt-3 text-small text-muted">{resource.description}</p>
+                    <span className="arrow-link mt-4">
+                      <span className="link-u">Visit website<span className="sr-only"> (opens in new tab)</span></span>
+                      <Arrow />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ReviewedBy name="TODO(reviewer name)" date="TODO(review date)" />
+        </div>
+      </section>
+    </>
   );
 };
