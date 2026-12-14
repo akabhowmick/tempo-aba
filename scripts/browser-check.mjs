@@ -21,17 +21,17 @@ for (const path of ["/", "/resources/faq", "/services/home", "/about/members/cyn
 }
 
 // 2. header at widths around the breakpoint
-for (const w of [700, 767, 768, 780, 801, 1280]) {
+for (const w of [700, 768, 1000, 1023, 1024, 1280]) {
   const page = await browser.newPage({ viewport: { width: w, height: 800 } });
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   const nav = await page.locator('nav[aria-label="Main navigation"]').isVisible();
   const burger = await page.locator("#menu").isVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-  const expectDesktop = w >= 768;
+  const expectDesktop = w >= 1024; // header switches to the desktop nav at the lg breakpoint
   const ok = nav === expectDesktop && burger === !expectDesktop && !overflow;
   console.log(ok ? "ok  " : "FAIL", `header ${w}px nav=${nav} burger=${burger} hscroll=${overflow}`);
   if (!ok) failed++;
-  if (w < 768) { await page.locator("#menu").click(); const open = await page.getByRole("button", { name: "Close menu" }).isVisible(); console.log(open ? "ok  " : "FAIL", `hamburger opens menu at ${w}px`); if (!open) failed++; }
+  if (w < 1024) { await page.locator("#menu").click(); const open = await page.getByRole("button", { name: "Close menu" }).isVisible(); console.log(open ? "ok  " : "FAIL", `hamburger opens menu at ${w}px`); if (!open) failed++; }
   await page.screenshot({ path: `${OUT}/header-${w}.png`, clip: { x: 0, y: 0, width: w, height: 160 } });
   await page.close();
 }
