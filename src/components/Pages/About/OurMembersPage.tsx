@@ -25,7 +25,7 @@ const TeamBioCard = ({
   profileLink: string;
   credentials: string;
 }) => (
-  <li className="rule-strong flex flex-col gap-8 pt-8 sm:flex-row">
+  <li className="rule-strong flex flex-wrap gap-8 pt-8">
     <div className="photo aspect-square w-40 shrink-0">
       <img
         alt={`Portrait of ${name}`}
@@ -37,7 +37,7 @@ const TeamBioCard = ({
         src={imageUrl}
       />
     </div>
-    <div>
+    <div className="min-w-0 flex-1 basis-[14rem]">
       <h3 className="text-h3">
         {name} - <span className="text-small font-normal text-muted">{credentials}</span>
       </h3>
@@ -75,7 +75,7 @@ export const OurMembersPage = () => (
     <section className="section section--green" aria-labelledby="team-title">
       <div className="wrap">
         <SectionHead no="01" id="team-title" title="Our Team" />
-        <ul className="mt-14 grid gap-x-16 gap-y-14 md:mt-20 lg:grid-cols-2">
+        <ul className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,28rem),1fr))] gap-x-16 gap-y-14 md:mt-20">
           {teamBios.map((member) => (
             <TeamBioCard
               key={member.name}

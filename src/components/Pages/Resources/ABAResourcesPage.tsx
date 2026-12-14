@@ -62,7 +62,7 @@ export const ABAResourcesPage = () => {
                   to={resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full gap-6 py-10 text-ink no-underline hover:text-ink"
+                  className="group flex h-full flex-wrap gap-6 py-10 text-ink no-underline hover:text-ink"
                 >
                   <div className="photo h-24 w-24 shrink-0 bg-white">
                     <img
@@ -75,7 +75,7 @@ export const ABAResourcesPage = () => {
                       className="!object-contain p-2"
                     />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1 basis-[12rem]">
                     <h2 className="text-h3">{resource.name}</h2>
                     <p className="mt-3 text-small text-muted">{resource.description}</p>
                     <span className="arrow-link mt-4">

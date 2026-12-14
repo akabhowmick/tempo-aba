@@ -34,9 +34,9 @@ export const MissionPage: React.FC = () => {
           <SectionHead no="01" id="principles-title" title={missionContent.guidingPrinciple.title} />
           <ul className="mt-14 grid gap-x-16 md:mt-20 md:grid-cols-2">
             {missionContent.guidingPrinciple.principles.map((principle) => (
-              <li key={principle.title} className="rule-strong flex items-start gap-6 py-10">
+              <li key={principle.title} className="rule-strong flex flex-wrap items-start gap-6 py-10">
                 {principle.icon}
-                <div>
+                <div className="min-w-0 flex-1 basis-[12rem]">
                   <h3 className="text-h3">{principle.title}</h3>
                   <p className="mt-3 text-body">{principle.description}</p>
                 </div>
