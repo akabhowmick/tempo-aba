@@ -46,11 +46,11 @@ const columns = [
 export const Footer = () => (
   <footer className="site-footer py-20 md:py-28">
     <div className="wrap">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 md:gap-x-12">
+      <div className="foot-grid">
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
             <h2 className="foot-title">{col.title}</h2>
-            <ul className="mt-6 space-y-3 text-small">
+            <ul className="mt-4 text-small">
               {col.links.map((item) => (
                 <li key={item.href}>
                   <a href={item.href}>{item.text}</a>
@@ -63,8 +63,8 @@ export const Footer = () => (
 
       <hr className="mb-10 mt-16" />
 
-      <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between">
-        <a href="/" className="wordmark no-underline hover:no-underline" aria-label="TEMPO ABA home">
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:justify-between">
+        <a href="/" className="wordmark" aria-label="TEMPO ABA home">
           <img src={content.header.siteLogo2} alt="" width={40} height={40} loading="lazy" decoding="async" />
           <span className="name">TEMPO ABA</span>
         </a>
@@ -74,11 +74,11 @@ export const Footer = () => (
             AKA Code
           </a>
         </p>
-        <div className="flex items-center gap-5">
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on Instagram (opens in new tab)">
+        <div className="flex items-center gap-2">
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on Instagram (opens in new tab)" className="inline-flex h-11 w-11 items-center justify-center">
             <FaInstagram size={22} aria-hidden="true" />
           </a>
-          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on TikTok (opens in new tab)">
+          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Visit TEMPO ABA on TikTok (opens in new tab)" className="inline-flex h-11 w-11 items-center justify-center">
             <FaTiktok size={21} aria-hidden="true" />
           </a>
         </div>

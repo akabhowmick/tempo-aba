@@ -18,7 +18,7 @@ export const ProfilePage = () => {
       <PageIntro pageBannerInfo={{ title: profile.name, subtitle: profile.title }} />
 
       <section className="section" aria-label={`About ${profile.name}`}>
-        <div className="wrap grid gap-12 md:grid-cols-12 md:gap-16">
+        <div className="wrap grid gap-12 md:grid-cols-12 md:gap-y-16 md:gap-x-6 lg:gap-x-12">
           <div className="md:col-span-4">
             <div className="photo aspect-square max-w-sm md:sticky md:top-28">
               <img

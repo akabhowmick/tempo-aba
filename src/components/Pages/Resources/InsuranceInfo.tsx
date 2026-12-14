@@ -21,7 +21,7 @@ export const InsurancePage: React.FC = () => {
       </section>
 
       <section className="section section--green" aria-labelledby="help-title">
-        <div className="wrap grid items-center gap-12 md:grid-cols-12 md:gap-16">
+        <div className="wrap grid items-center gap-12 md:grid-cols-12 md:gap-y-16 md:gap-x-6 lg:gap-x-12">
           <div className="md:col-span-5">
             <div className="photo aspect-square max-w-sm">
               <img

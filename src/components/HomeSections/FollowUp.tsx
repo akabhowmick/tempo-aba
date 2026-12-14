@@ -25,6 +25,7 @@ export const ResourceLinks = () => {
             <div className="mt-8">
               <Link to={card.text.link} className="btn btn-primary" onClick={() => window.scrollTo(0, 0)}>
                 {card.text.buttonText}
+                <span className="sr-only"> about {card.text.title}</span>
               </Link>
             </div>
           </div>
@@ -51,6 +52,7 @@ export const ProcessBand = () => {
           <div className="mt-8">
             <Link to={card.text.link} className="btn btn-primary" onClick={() => window.scrollTo(0, 0)}>
               {card.text.buttonText}
+              <span className="sr-only"> about {card.text.title}</span>
             </Link>
           </div>
         </div>

@@ -21,6 +21,20 @@
    - forest     #23413B  footer, brand band, hero tint base.
    - deep-sage  #3F6B63  buttons, links, accents, focus rings on light surfaces.
    - sage       #568B82  decoration only. */
+/* Metric-matched fallbacks: until a web font arrives, text is set in a local font stretched to the same width
+   and line box, so the swap does not move anything (CLS) or reflow the header. Numbers come from
+   `node scripts/font-metrics.mjs`; rerun it if a font file changes. */
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Times New Roman"), local("TimesNewRoman"), local("Times");
+  size-adjust: 96.93%; ascent-override: 95.33%; descent-override: 29.61%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Pretendard Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 100.55%; ascent-override: 94.7%; descent-override: 23.99%; line-gap-override: 0%;
+}
+
 :root{
   /* ---- Palette (source of truth) ---- */
   --color-page:#FBF8F2;
@@ -74,8 +88,8 @@
   /* ---- Type ----
      Cormorant Garamond (regular weight only) for headings, Pretendard Variable for body, Gowun Batang
      as the Korean fallback for headings. All three are self-hosted through npm (@fontsource). */
-  --font-display:"Cormorant Garamond","Gowun Batang",Georgia,"Times New Roman",serif;
-  --font-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:"Cormorant Garamond","Cormorant Garamond Fallback","Gowun Batang",Georgia,"Times New Roman",serif;
+  --font-body:"Pretendard Variable","Pretendard Fallback",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 
   --fs-hero:clamp(2.75rem,1.55rem + 4.6vw,4.75rem);        /* 44px phone, 76px from ~1110px up */
   --fs-h1:clamp(2.5rem,1.7rem + 3vw,4rem);                 /* subpage H1: 40px phone, 64px desktop */

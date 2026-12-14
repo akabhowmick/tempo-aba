@@ -47,7 +47,7 @@
     outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
   }
 }
 
@@ -56,6 +56,13 @@
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
     clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;
   }
+
+  /* Two-tone focus ring for things that float over any background (skip link, Chat button): a dark ring on a
+     light halo, so it keeps 3:1 against the page behind it whether that is ivory, a photo, or forest. */
+  .ring-halo:focus-visible, .skip-link:focus {
+    outline: 3px solid var(--color-forest); outline-offset: 2px; box-shadow: 0 0 0 8px var(--color-page);
+  }
+  .skip-link:focus { padding: 0.75rem 1.25rem; background: var(--color-page); color: var(--color-ink); font-weight: 600; border: var(--edge) solid var(--color-ink); }
 
   /* ---- Layout ---- */
   .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
@@ -111,7 +118,7 @@
   .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: var(--color-on-primary); }
   .btn-outline { background: transparent; color: var(--color-primary); }
   .btn-outline:hover { background: var(--color-primary); color: var(--color-on-primary); }
-  .btn-sm { min-height: 42px; padding: 0 1.25rem; font-size: 0.875rem; }
+  .btn-sm { min-height: 44px; padding: 0 1.25rem; font-size: 0.875rem; }
   .btn-block { width: 100%; }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
   /* On forest or over the hero photo: a deep-sage fill gets a 1px ivory edge so it stays visible. */
@@ -128,7 +135,7 @@
     text-decoration-color: transparent; transition: text-decoration-color 0.35s;
   }
   a:hover .link-u, .link-u:hover, a:focus-visible .link-u, .nav-link[aria-current="page"] .link-u, button:hover .link-u { text-decoration-color: currentColor; }
-  .arrow-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--fs-small); font-weight: 600; color: var(--color-link); text-decoration: none; }
+  .arrow-link { display: inline-flex; align-items: center; min-height: 44px; gap: 0.5rem; font-size: var(--fs-small); font-weight: 600; color: var(--color-link); text-decoration: none; }
   .arrow-link .arrow { width: 18px; height: 10px; transition: transform 0.35s; }
 
   /* ---- Header ----
@@ -152,17 +159,19 @@
     border-bottom-color: var(--color-hairline);
   }
   .site-header--hero.site-header--open { position: absolute; }
-  @media (min-width: 1024px) {
-    /* The mobile menu does not exist on desktop, so a stale "open" state must not recolor the bar. */
-    .site-header--hero.site-header--open {
-      --hdr-fg: var(--color-on-dark); --hdr-accent: var(--color-on-dark); --ring: var(--color-focus-on-dark);
-      background: transparent; border-bottom-color: transparent;
-    }
-    .site-header--open:not(.site-header--hero) { background: var(--color-header-bg); }
+  /* Desktop nav vs hamburger is decided by the HEADER's own width in em, not the viewport in px. em follows the
+     root font size, so a user with larger text (or a 24px root) gets the hamburger sooner instead of a nav
+     that no longer fits. The JS in Header.tsx closes a stale open menu when the bar crosses this line. */
+  .site-header { container: header / inline-size; }
+  .nav-desktop { display: none; }
+  .nav-toggle { display: block; }
+  @container header (min-width: 64em) {
+    .nav-desktop { display: flex; }
+    .nav-toggle, .mobile-menu { display: none; }
   }
   /* min-height, not height: the bar grows with text size or zoom instead of letting its content spill out. */
   .header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: var(--header-height); }
-  .wordmark { display: inline-flex; align-items: center; gap: 0.625rem; min-width: 0; white-space: nowrap; text-decoration: none; color: var(--hdr-fg); }
+  .wordmark { display: inline-flex; align-items: center; min-height: 44px; gap: 0.625rem; min-width: 0; white-space: nowrap; text-decoration: none; color: var(--hdr-fg); }
   .wordmark:hover { color: var(--hdr-fg); }
   .wordmark img { flex: none; width: 40px; height: 40px; background: var(--color-white); }
   /* Never wraps. Fluid from 18px at 320 to 24px at 768+: "TEMPO ABA" + mark is ~140px wide at 320, so the
@@ -201,7 +210,7 @@
   .mobile-menu .no { font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--color-accent); }
   .mobile-menu .item { display: flex; align-items: baseline; gap: 1rem; width: 100%; padding: 1rem 0; text-align: left; background: none; border: 0; text-decoration: none; font-family: var(--font-display); font-size: 1.25rem; cursor: pointer; }
   .mobile-menu .sub a { display: block; padding: 0.7rem 0 0.7rem 2.2rem; font-size: var(--fs-small); text-decoration: none; }
-  .icon-btn { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; background: none; border: 0; color: var(--hdr-fg); cursor: pointer; }
+  .icon-btn { display: inline-flex; flex: none; width: 44px; height: 44px; align-items: center; justify-content: center; background: none; border: 0; color: var(--hdr-fg); cursor: pointer; }
 
   /* ---- Hero (home): photo, forest tint (tokens: --overlay-hero), white text anchored bottom-left ---- */
   .hero { position: relative; display: flex; align-items: flex-end; min-height: 100svh;
@@ -220,7 +229,8 @@
   .crumbs { font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--color-text-muted); }
   .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; list-style: none; margin: 0; padding: 0; }
   .crumbs li + li::before { content: "/"; margin-right: 0.5rem; color: var(--color-text-muted); }
-  .crumbs a { color: var(--color-text-muted); text-decoration: none; }
+  .crumbs li { display: flex; align-items: center; min-height: 44px; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--color-text-muted); text-decoration: none; }
   .crumbs a:hover { color: var(--color-link-hover); text-decoration: underline; }
   .crumbs [aria-current="page"] { color: var(--color-text); }
 
@@ -264,7 +274,41 @@
   .site-footer { background: var(--color-surface-dark); color: var(--color-on-dark-warm); --ring: var(--color-focus-on-dark); }
   .site-footer a { color: var(--color-on-dark-warm); text-decoration: none; }
   .site-footer .wordmark, .site-footer .wordmark:hover { color: var(--color-on-dark); text-decoration: none; }
+  .site-footer li a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  /* Columns are sized in rem, so they stack sooner when the text is larger instead of overflowing. */
+  .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 3rem 1.5rem; }
   .site-footer a:hover { color: var(--color-on-dark); text-decoration: underline; text-underline-offset: 4px; }
   .site-footer .foot-title { font-family: var(--font-display); font-size: 1.375rem; color: var(--color-on-dark); letter-spacing: 0; margin: 0; }
   .site-footer hr { border: 0; border-top: var(--edge) solid var(--color-hairline-on-dark); }
+}
+
+/* ---- User preferences that change colors ---- */
+
+/* Windows High Contrast / forced colors: the browser replaces every color with system colors and drops
+   background colors, so anything that relied on a fill or on text over a photo must not. */
+@media (forced-colors: active) {
+  /* White text over a darkened photo cannot work once the text color is forced: drop the photo, show Canvas. */
+  .hero picture, .hero-tint { display: none; }
+  /* Buttons were fills; with fills gone the border is the button. */
+  .btn { border-width: 2px; border-color: ButtonText; }
+  .btn-primary { forced-color-adjust: none; background: ButtonFace; color: ButtonText; }
+  .btn-primary:hover { background: Highlight; color: HighlightText; border-color: Highlight; }
+  .field-input, .card, .dropdown, .mobile-menu, details.faq { border: 1px solid CanvasText; }
+  .photo { border: 1px solid CanvasText; }
+  .site-header { border-bottom: 1px solid CanvasText; }
+  :focus-visible { outline: 3px solid Highlight; }
+  .ring-halo:focus-visible, .skip-link:focus { outline-color: Highlight; box-shadow: none; }
+}
+
+/* "More contrast" (macOS/iOS Increase Contrast, Windows): hairlines become real edges, muted text becomes ink. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-hairline: var(--color-ink);
+    --color-hairline-strong: var(--color-ink);
+    --color-hairline-on-dark: var(--color-on-dark);
+    --color-text-muted: var(--color-ink);
+  }
+  .btn { border-width: 2px; }
+  .site-header { border-bottom-color: var(--color-ink); }
+  :focus-visible { outline-width: 3px; }
 }

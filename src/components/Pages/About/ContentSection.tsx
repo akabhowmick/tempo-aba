@@ -11,7 +11,7 @@ export const ContentSection = ({
   /** Describe the image; leave empty when it is purely decorative. */
   alt?: string;
 }) => (
-  <div className="grid items-center gap-10 md:grid-cols-12 md:gap-16">
+  <div className="grid items-center gap-10 md:grid-cols-12 md:gap-y-16 md:gap-x-6 lg:gap-x-12">
     <div className={`md:col-span-6 ${index % 2 === 0 ? "md:order-2" : ""}`}>
       <p className="text-body">{paragraph}</p>
     </div>

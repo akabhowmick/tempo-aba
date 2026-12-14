@@ -168,9 +168,10 @@ export default function SupportChat() {
         ref={fabRef}
         type="button"
         aria-haspopup="dialog"
-        aria-controls="support-chat-dialog"
+        id="chat-fab"
+        aria-controls={open ? "support-chat-dialog" : undefined}
         aria-expanded={open}
-        className="btn btn-primary fixed bottom-6 right-6 z-50 !min-h-[48px] shadow-lift"
+        className="btn btn-primary ring-halo fixed bottom-6 right-6 z-50 !min-h-[48px] shadow-lift"
         onClick={() => setOpen(true)}
       >
         Chat
@@ -209,7 +210,7 @@ export default function SupportChat() {
               </div>
               <button
                 type="button"
-                className="btn btn-outline btn-sm !min-h-[40px] px-3"
+                className="btn btn-outline btn-sm px-3"
                 onClick={() => {
                   setOpen(false);
                   fabRef.current?.focus();

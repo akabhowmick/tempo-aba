@@ -57,13 +57,16 @@ export const CareerForm = (): JSX.Element => {
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
-    const formData: FormData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData: FormData = new FormData(form);
     const newErrors: FormErrors = validateForm(formData);
 
     if (Object.keys(newErrors).length > 0) {
       e.preventDefault();
       setErrors(newErrors);
       setFormStatus("Please fix the errors below before submitting");
+      // Move focus to the first invalid field once React has marked it aria-invalid.
+      requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
 

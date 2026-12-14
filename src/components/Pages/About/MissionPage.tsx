@@ -9,7 +9,7 @@ export const MissionPage: React.FC = () => {
       <PageIntro pageBannerInfo={pageBanners.mission} />
 
       <section className="section" aria-label="Our mission">
-        <div className="wrap grid items-center gap-12 md:grid-cols-12 md:gap-16">
+        <div className="wrap grid items-center gap-12 md:grid-cols-12 md:gap-y-16 md:gap-x-6 lg:gap-x-12">
           <div className="space-y-6 md:col-span-7">
             <p className="lead">{missionContent.mission.paragraph1.trim()}</p>
             <p className="text-body">{missionContent.mission.paragraph2}</p>

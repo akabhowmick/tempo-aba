@@ -1,8 +1,9 @@
 // axe-core accessibility run over every prerendered route, desktop (1280) and mobile (390), plus the
 // states that are hidden by default (form validation errors, both forms, the chat dialog).
 // Needs a built site being served: npm run build && npx vite preview --port 4173
-// then: node scripts/axe-check.mjs   (BASE=http://localhost:4173, SHOTS=<dir> to save screenshots)
-import { chromium } from "@playwright/test";
+// then: node scripts/axe-check.mjs   (BASE=http://localhost:4173, ENGINE=chromium|webkit, SHOTS=<dir> to save screenshots)
+// `npm run qa` starts its own Netlify-like server and runs this once per engine.
+import { chromium, webkit } from "@playwright/test";
 import sharp from "sharp";
 import { readdirSync, statSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -11,6 +12,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE || "http://localhost:4173";
 const SHOTS = process.env.SHOTS;
+const ENGINE = process.env.ENGINE || "chromium";
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const axeSource = readFileSync(join(ROOT, "node_modules/axe-core/axe.min.js"), "utf8");
 
@@ -22,30 +24,37 @@ const routes = walk(dist)
   .map((r) => (r.length > 1 ? r.replace(/\/$/, "") : r))
   .sort();
 
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"];
-const browser = await chromium.launch();
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
+const browser = await { chromium, webkit }[ENGINE].launch();
 // Skip entrance animations so axe reads final colors, not a mid-fade frame (the CSS honors reduced motion).
 const newPage = async (opts) => { const p = await browser.newPage(opts); await p.emulateMedia({ reducedMotion: "reduce" }); return p; };
 let contrastViolations = 0, otherViolations = 0, contrastIncomplete = 0, runs = 0;
 const other = new Map();
+const contrastWhy = new Map(); // needs-review contrast items grouped by axe's reason
+const review = new Map(); // needs-review items other than contrast: rule -> [label :: message]
 
-// axe cannot resolve white text over photos and gradients ("needs review"). Measure it instead:
+// axe cannot resolve text over photos, gradients, pseudo-elements and floating layers ("needs review"). Measure it instead:
 // hide the text, screenshot the box it sits in, and take the single LIGHTEST pixel behind it.
 // White text must reach 4.5:1 (3:1 if large) against that pixel, so every point behind the text passes.
 const lumOf = (r, g, b) => [r, g, b].map((v) => v / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
-let measured = 0, measuredFail = 0, measuredMin = 99;
+let measured = 0, measuredFail = 0, measuredMin = 99, skippedObscured = 0;
+const contrastOf = (a, b) => { const [x, y] = [lumOf(...a), lumOf(...b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+// Generic: any text color. Hide the glyphs, screenshot the box, and take the WORST pixel behind the text
+// (the one with the least contrast against the text color). If every pixel passes, every glyph position passes.
 async function measureOnPhoto(page, selector, label) {
   const el = page.locator(selector).first();
   const info = await el.evaluate((e) => {
     const cs = getComputedStyle(e);
-    return { white: cs.color === "rgb(255, 255, 255)", size: parseFloat(cs.fontSize), bold: parseInt(cs.fontWeight, 10) >= 700 };
+    return { rgba: (cs.color.match(/[\d.]+/g) || []).map(Number), size: parseFloat(cs.fontSize), bold: parseInt(cs.fontWeight, 10) >= 700 };
   }).catch(() => null);
-  if (!info?.white) return false;
+  if (!info || (info.rgba.length > 3 && info.rgba[3] < 1)) return false;
   const box = await el.boundingBox();
   if (!box || box.width < 2 || box.height < 2) return false;
-  // Obscured (a menu is open on top of it): the user cannot see it, so there is nothing to measure.
-  const visible = await el.evaluate((e) => { const r = e.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!t && (e === t || e.contains(t)); });
-  if (!visible) return true;
+  // Visible only if the centre and all four corners (inset 2px) hit the element itself: a menu or the floating Chat button covering part of it hides that part.
+  const visible = await el.evaluate((e) => { const r = e.getBoundingClientRect(); return [[0.5, 0.5], [0, 0], [1, 0], [0, 1], [1, 1]].every(([fx, fy]) => { const t = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + 2 + fx * (r.width - 4))), Math.min(innerHeight - 1, Math.max(0, r.top + 2 + fy * (r.height - 4)))); return !!t && (e === t || e.contains(t) || t.contains(e)); }); });
+  if (!visible) { skippedObscured++; return true; }
+  // Placeholder text and the textarea resize grip are not the field's value text: hide them while measuring.
+  const hide = await page.addStyleTag({ content: "::placeholder{color:transparent !important} textarea{resize:none !important} #chat-fab{visibility:hidden !important}" });
   await el.evaluate((e) => { e.dataset.cssPrev = e.getAttribute("style") || ""; e.style.setProperty("color", "transparent", "important"); e.style.setProperty("text-shadow", "none", "important"); });
   let buf;
   try {
@@ -56,18 +65,16 @@ async function measureOnPhoto(page, selector, label) {
     buf = null; // could not capture (still moving, or off-screen): fall back to needs-review
   }
   await el.evaluate((e) => { e.setAttribute("style", e.dataset.cssPrev); delete e.dataset.cssPrev; });
+  await hide.evaluate((n) => n.remove());
   if (!buf) return false;
   const { data, info: im } = await sharp(buf).raw().toBuffer({ resolveWithObject: true });
-  const lums = [];
-  for (let i = 0; i < data.length; i += im.channels) lums.push(lumOf(data[i], data[i + 1], data[i + 2]));
-  lums.sort((a, b) => a - b);
-  const light = lums[lums.length - 1];
-  const r = 1.05 / (light + 0.05);
+  let r = 99;
+  for (let i = 0; i < data.length; i += im.channels) r = Math.min(r, contrastOf(info.rgba.slice(0, 3), [data[i], data[i + 1], data[i + 2]]));
   const large = info.size >= 24 || (info.size >= 18.66 && info.bold);
   const need = large ? 3 : 4.5;
   measured++;
   measuredMin = Math.min(measuredMin, r / need);
-  if (r < need) { measuredFail++; contrastViolations++; console.log(`  CONTRAST (measured on photo) ${label}: ${selector.slice(0, 80)} white on the lightest pixel = ${r.toFixed(2)}:1, needs ${need}`); }
+  if (r < need) { measuredFail++; contrastViolations++; console.log(`  CONTRAST (measured on pixels) ${label}: ${selector.slice(0, 80)} worst pixel = ${r.toFixed(2)}:1, needs ${need}`); }
   return true;
 }
 
@@ -78,18 +85,21 @@ async function runAxe(page, label) {
   const cv = r.violations.filter((v) => v.id === "color-contrast");
   const ov = r.violations.filter((v) => v.id !== "color-contrast");
   const ci = r.incomplete.filter((v) => v.id === "color-contrast");
+  for (const v of r.incomplete.filter((x) => x.id !== "color-contrast")) for (const n of v.nodes) review.set(v.id, [...(review.get(v.id) || []), `${label} ${n.target.join(" ")} :: ${(n.any[0]?.message || n.all[0]?.message || v.help).slice(0, 90)}`]);
   contrastViolations += cv.reduce((n, v) => n + v.nodes.length, 0);
   for (const v of ov) { otherViolations += v.nodes.length; other.set(v.id, [...(other.get(v.id) || []), `${label} (${v.nodes.length})`]); }
   for (const v of cv) for (const n of v.nodes) console.log(`  CONTRAST ${label}: ${n.target.join(" ")} :: ${n.any[0]?.message || ""}`);
   for (const v of ci) for (const n of v.nodes) {
     if (n.target.length === 1 && await measureOnPhoto(page, n.target[0], label)) continue;
     contrastIncomplete++;
-    console.log(`  needs-review ${label}: ${n.target.join(" ")} :: ${(n.any[0]?.message || "").slice(0, 100)}`);
+    const why = (n.any[0]?.message || "").slice(0, 110);
+    contrastWhy.set(why, [...(contrastWhy.get(why) || []), `${label} ${n.target.join(" ")}`]);
+    console.log(`  needs-review ${label}: ${n.target.join(" ")} :: ${why}`);
   }
 }
 
-for (const [vname, width] of [["desktop", 1280], ["mobile", 390]]) {
-  for (const route of routes) {
+for (const [vname, width] of [["desktop", 1280], ["mobile", 390], ["small-mobile", 320]]) {
+  for (const route of [...routes, "/this-page-does-not-exist"]) {
     const page = await newPage({ viewport: { width, height: 900 } });
     await page.goto(BASE + route, { waitUntil: "networkidle" });
     await runAxe(page, `${vname} ${route}`);
@@ -140,9 +150,13 @@ for (const [vname, width] of [["desktop", 1280], ["mobile", 390]]) {
   await page.close();
 }
 await browser.close();
-console.log(`\n${runs} axe runs (${routes.length} routes x 2 widths + header, form and chat states). Rules: ${TAGS.join(", ")}`);
+console.log(`\n[${ENGINE}] ${runs} axe runs (${routes.length + 1} routes x 3 widths + header, form and chat states). Rules: ${TAGS.join(", ")}`);
 console.log(`color-contrast violations: ${contrastViolations}   needs-review (not measurable): ${contrastIncomplete}`);
-console.log(`white text on photos/gradients measured by pixel sampling: ${measured} elements, ${measuredFail} failing, tightest margin ${(measuredMin * 100).toFixed(0)}% of the required ratio`);
+console.log(`text axe could not resolve, measured on the rendered pixels (any color): ${measured} elements, ${measuredFail} failing, tightest margin ${(measuredMin * 100).toFixed(0)}% of the required ratio; ${skippedObscured} skipped because a menu or the Chat button covers them`);
 console.log(`other violations: ${otherViolations}`);
 for (const [id, where] of other) console.log(`  ${id}: ${where.slice(0, 4).join("; ")}${where.length > 4 ? ` ... +${where.length - 4} more` : ""}`);
-process.exit(contrastViolations ? 1 : 0);
+console.log("needs-review (contrast), by reason:");
+for (const [why, items] of [...contrastWhy].sort((a, b) => b[1].length - a[1].length)) console.log(`  x${items.length} ${why} :: e.g. ${items[0]}`);
+console.log(`needs-review (other rules): ${[...review.values()].reduce((n, a) => n + a.length, 0)}`);
+for (const [id, items] of review) console.log(`  ${id}: ${items.length}  e.g. ${items[0]}`);
+process.exit(contrastViolations || otherViolations ? 1 : 0);

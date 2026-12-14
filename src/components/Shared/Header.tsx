@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { FaInstagram, FaTiktok } from "react-icons/fa";
+import { Head } from "vite-react-ssg";
 import { content } from "../../data/content";
+// The two font files every page paints with above the fold: Cormorant regular (headings, wordmark) and the
+// Pretendard slice that holds basic Latin (body). Preloaded so text is not painted in a fallback.
+import cormorantUrl from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url";
+import pretendardLatinUrl from "@fontsource-variable/pretendard/files/pretendard-91-wght-normal.woff2?url";
 
 const INSTAGRAM_URL = "https://www.instagram.com/tempoaba?utm_source=qr";
 const TIKTOK_URL = "https://www.tiktok.com/@tempo.aba";
@@ -39,7 +44,12 @@ export const Header = () => {
     const el = headerRef.current;
     if (!el) return;
     const root = document.documentElement;
-    const write = () => root.style.setProperty("--header-height-live", `${el.getBoundingClientRect().height}px`);
+    const write = () => {
+      root.style.setProperty("--header-height-live", `${el.getBoundingClientRect().height}px`);
+      // The hamburger does not exist once the desktop nav shows: drop a stale open state.
+      const desktop = navRef.current && getComputedStyle(navRef.current).display !== "none";
+      if (desktop) setMenuOpen(false);
+    };
     write();
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(write);
@@ -105,6 +115,10 @@ export const Header = () => {
 
   return (
     <>
+      <Head>
+        <link rel="preload" as="font" type="font/woff2" href={cormorantUrl} crossOrigin="anonymous" />
+        <link rel="preload" as="font" type="font/woff2" href={pretendardLatinUrl} crossOrigin="anonymous" />
+      </Head>
       <header ref={headerRef} className={headerClass}>
         <div className="wrap header-row">
           <Link to="/" className="wordmark" aria-label={content.header.logoAlt} onClick={go}>
@@ -113,7 +127,7 @@ export const Header = () => {
           </Link>
 
           {/* Desktop */}
-          <nav ref={navRef} className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Main navigation">
+          <nav ref={navRef} className="nav-desktop items-center gap-5 xl:gap-8" aria-label="Main navigation">
             {content.header.navItems.map((item) =>
               item.submenu ? (
                 <div
@@ -167,7 +181,7 @@ export const Header = () => {
           </nav>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden">
+          <div className="nav-toggle">
             <button
               type="button"
               id="menu"
@@ -193,7 +207,7 @@ export const Header = () => {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div id="mobile-menu" className="mobile-menu lg:hidden">
+          <div id="mobile-menu" className="mobile-menu">
             <ul>
               {content.header.navItems.map((item) => {
                 if (!item.submenu) {

@@ -44,6 +44,7 @@ Self-hosted through npm (`@fontsource/*`), no Google CDN, no jsDelivr:
 
 - Headings: **Cormorant Garamond**, regular weight only (italic for eyebrows and numerals).
 - Body: **Pretendard Variable** (`@fontsource-variable/pretendard`, dynamic subset: Latin plus Korean).
+- Both stacks start with a metric-matched local fallback (`Cormorant Garamond Fallback`, `Pretendard Fallback`: `size-adjust` and ascent/descent overrides from `node scripts/font-metrics.mjs`), so the font swap moves nothing. `font-display: swap`. Header.tsx preloads the two above-the-fold files (Cormorant latin 400, Pretendard latin slice).
 - Korean fallback for headings: **Gowun Batang**.
 
 | Role | Desktop | Phone | Token |
@@ -60,7 +61,9 @@ Self-hosted through npm (`@fontsource/*`), no Google CDN, no jsDelivr:
 - **Buttons** (`.btn`): square, 1px border, min height 52px (42px in the header). Primary is a deep-sage fill
   with white text. Secondary is outlined: 1px deep-sage border and text, fills deep-sage on hover. On forest
   or over the hero photo the primary gets a 1px ivory edge and the outline turns white. Sage is never a fill.
-- **Wordmark** (header and footer): the square logo mark (40px, white tile, 36px on phones) followed by the name in Cormorant regular, as on tempo-academy. The link carries the accessible name; the image is decorative.
+- **Wordmark** (header and footer): the square logo mark (40px, white tile, 36px on phones) followed by the name in Cormorant regular, as on tempo-academy. The link carries the accessible name; the image is decorative. `white-space: nowrap`, font size `clamp(1.125rem, 0.75rem + 1.9vw, 1.5rem)` (18px at 320). "TEMPO ABA" plus the mark is about 140px wide at 320, so the full name always fits beside the menu button and there is no shortened fallback. A longer name (tempo-academy) must either fit the same way or drop to mark plus a shortened visible name below the width where it stops fitting; never wrap.
+- **Header height** (`--header-height`, tokens.css): 68px phone, 84px from 768px, in rem, used as a minimum (`min-height`), never a fixed height. Header.tsx writes the rendered height to `--header-height-live`; `--header-clearance` is the larger of the two. The home hero floats under the header, so `.hero` has `padding-top: calc(var(--header-clearance) + var(--space-header-gap))`. No component positions itself below the header by eye (no `pt-40`). `html { scroll-padding-top: var(--header-clearance) }` keeps focused elements clear of the sticky bar (WCAG 2.4.11). Inner pages have an in-flow sticky header, so their first section needs no extra padding.
+- **Header switch**: desktop nav vs hamburger is a container query on the header (`@container header (min-width: 64em)`), not a viewport media query, so larger text or a larger root font size gets the hamburger sooner instead of an overlapping nav.
 - **Header**: inner pages are sticky, page color at 94% with an 8px backdrop blur, ink links at 15px, a 1px
   bottom border at 16% ink, and an outlined deep-sage contact button. On home it is absolute and transparent
   over the hero photo with white links and a white outlined contact button. With the mobile menu open it is
@@ -86,6 +89,19 @@ a CDN font; `theme-color` or `site.webmanifest` out of sync with the tokens.
 `npm run check:axe` (needs `npm run build` and `npx vite preview --port 4173`) runs axe on every route at 1280
 and 390 wide, plus the open dropdown and mobile menu, both forms with validation errors, and the chat dialog.
 White text on photos is measured pixel by pixel on the rendered page.
+
+## Checks
+
+| Command | What it proves |
+|---|---|
+| `npm run check:contrast` | every token pair, footer floor, hero overlay math over the photo files, and (second half) the pixels a real browser renders behind every hero and header text box at 12 widths, landscape phone and extra hero heights |
+| `npm run check:content` | visible text and image alt on every route match production; anything else must be in `qa/content-allowlist.json` (approved only) |
+| `npm run qa` | Playwright: every route x 12 widths + landscape x Chromium/WebKit x stress modes (200% zoom, 24px and 32px root font, WCAG 1.4.12 text spacing, 320@400% reflow, web fonts blocked, forced colors, prefers-contrast) x states (menu open/closed, dropdowns, form errors, chat); keyboard pass; semantics; links; axe; SEO |
+| `npm run qa:screenshots` | `/qa-screenshots` and a contact sheet |
+
+Accessibility CSS: `@media (forced-colors: active)` drops the hero photo for Canvas and makes borders carry buttons;
+`@media (prefers-contrast: more)` turns hairlines into ink. Floating controls (skip link, Chat) use a two-tone ring
+(`.ring-halo`) so the focus ring keeps 3:1 over any background.
 
 ## tempo-aba only (below the marker in `tokens.css`)
 
