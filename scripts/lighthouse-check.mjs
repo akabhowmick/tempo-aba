@@ -2,7 +2,9 @@
 // Fails under Performance 90, Accessibility 100, Best Practices 100, SEO 100.
 // Serves dist/ with the Netlify-like server in qa/server.mjs (pretty URLs, real 404, netlify.toml headers).
 // Local numbers approximate production: no CDN, no HTTP/2 or compression negotiation beyond what Node gives.
-//   node scripts/lighthouse-check.mjs [--routes=/,/contact]
+//   node scripts/lighthouse-check.mjs [--routes=/,/contact] [--url=https://deploy-preview-3--tempoaba.netlify.app]
+// The local server speaks HTTP/1.1 and Lighthouse's simulated throttling models that, so local numbers are pessimistic
+// against Netlify (HTTP/2, CDN). Use --url for the number that counts.
 import fs from "node:fs";
 import { chromium } from "playwright";
 import { launch as launchChrome } from "chrome-launcher";
@@ -13,7 +15,8 @@ import { routesFromDist, NOT_FOUND_URL } from "../qa/config.mjs";
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").split("=")[1];
 const THRESHOLDS = { performance: 90, accessibility: 100, "best-practices": 100, seo: 100 };
 const routes = arg("routes") ? arg("routes").split(",") : [...routesFromDist(), NOT_FOUND_URL];
-const { server, url } = await startServer({});
+const remote = arg("url"); // e.g. --url=https://deploy-preview-3--tempoaba.netlify.app : measure a real deployment (HTTP/2, CDN) instead of the local server
+const { server, url } = remote ? { server: { close() {} }, url: remote.replace(/\/$/, "") } : await startServer({});
 const chrome = await launchChrome({ chromePath: chromium.executablePath(), chromeFlags: ["--headless=new", "--no-sandbox"] });
 fs.mkdirSync("lighthouse-reports", { recursive: true });
 let failed = 0;

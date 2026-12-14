@@ -41,11 +41,7 @@ export const Hero = () => {
           Connect with us, at TEMPO ABA, where we celebrate everyone's unique rhythm.
         </p>
         <div className="fade-up mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: ".45s" }}>
-          <Link
-            to="/about/methods"
-            aria-label="Learn more about TEMPO ABA's methods and approach"
-            className="btn btn-primary"
-          >
+          <Link to="/about/methods" className="btn btn-primary">
             Learn More About Us!
             <Arrow />
           </Link>

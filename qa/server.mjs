@@ -4,6 +4,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -47,6 +48,11 @@ export function startServer({ dist = path.join(ROOT, "dist"), port = 0, applyHea
     const send = (status, file, extra = {}) => {
       const headers = { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", ...extra };
       for (const r of rules) if (matches(r.for, p)) Object.assign(headers, r.values);
+      // Netlify serves text assets compressed (brotli, else gzip); do the same so size-sensitive checks (Lighthouse) are fair.
+      const ae = String(req.headers["accept-encoding"] || "");
+      const compressible = /^(text\/|application\/(json|javascript|xml)|image\/svg|font\/ttf)/.test(headers["Content-Type"]);
+      if (compressible && /br/.test(ae)) { headers["Content-Encoding"] = "br"; headers.Vary = "Accept-Encoding"; res.writeHead(status, headers); return fs.createReadStream(file).pipe(zlib.createBrotliCompress({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } })).pipe(res); }
+      if (compressible && /gzip/.test(ae)) { headers["Content-Encoding"] = "gzip"; headers.Vary = "Accept-Encoding"; res.writeHead(status, headers); return fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res); }
       res.writeHead(status, headers);
       fs.createReadStream(file).pipe(res);
     };
