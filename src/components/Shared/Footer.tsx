@@ -1,4 +1,5 @@
 import { FaInstagram, FaTiktok } from "react-icons/fa";
+import { content } from "../../data/content";
 
 const INSTAGRAM_URL = "https://www.instagram.com/tempoaba?utm_source=qr";
 const TIKTOK_URL = "https://www.tiktok.com/@tempo.aba";
@@ -63,9 +64,9 @@ export const Footer = () => (
       <hr className="mb-10 mt-16" />
 
       <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between">
-        <a href="/" className="inline-flex items-baseline gap-2 no-underline hover:no-underline" aria-label="TEMPO ABA home">
-          <span className="font-display text-[1.625rem] leading-none tracking-[0.18em] text-white">TEMPO</span>
-          <span className="text-xs font-medium tracking-[0.3em]">ABA</span>
+        <a href="/" className="wordmark no-underline hover:no-underline" aria-label="TEMPO ABA home">
+          <img src={content.header.siteLogo2} alt="" width={40} height={40} loading="lazy" decoding="async" />
+          <span className="name">TEMPO ABA</span>
         </a>
         <p className="text-center text-small">
           © Copyright 2025, TEMPO ABA. Site made by{" "}

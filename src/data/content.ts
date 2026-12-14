@@ -1,5 +1,5 @@
 import logov1 from "../assets/siteImages/logov4.jpg";
-import logov2 from "../assets/siteImages/logowithname.jpeg";
+import logov2 from "../assets/siteImages/logo-mark.webp";
 import heroImage from "../assets/siteImages/home/IMG_5457.webp";
 import mobileHeroImage from "../assets/siteImages/home/mobilehero1.webp";
 import serviceImage1 from "../assets/siteImages/animated/19198612.webp";

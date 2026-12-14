@@ -60,6 +60,7 @@ Self-hosted through npm (`@fontsource/*`), no Google CDN, no jsDelivr:
 - **Buttons** (`.btn`): square, 1px border, min height 52px (42px in the header). Primary is a deep-sage fill
   with white text. Secondary is outlined: 1px deep-sage border and text, fills deep-sage on hover. On forest
   or over the hero photo the primary gets a 1px ivory edge and the outline turns white. Sage is never a fill.
+- **Wordmark** (header and footer): the square logo mark (40px, white tile, 36px on phones) followed by the name in Cormorant regular, as on tempo-academy. The link carries the accessible name; the image is decorative.
 - **Header**: inner pages are sticky, page color at 94% with an 8px backdrop blur, ink links at 15px, a 1px
   bottom border at 16% ink, and an outlined deep-sage contact button. On home it is absolute and transparent
   over the hero photo with white links and a white outlined contact button. With the mobile menu open it is

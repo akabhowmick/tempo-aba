@@ -64,8 +64,8 @@ export const Header = () => {
       <header className={headerClass}>
         <div className="wrap header-row">
           <Link to="/" className="wordmark" aria-label={content.header.logoAlt} onClick={go}>
-            <span className="name">TEMPO</span>
-            <span className="tag">ABA</span>
+            <img src={content.header.siteLogo2} alt="" width={40} height={40} />
+            <span className="name">TEMPO ABA</span>
           </Link>
 
           {/* Desktop */}
