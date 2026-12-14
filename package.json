@@ -8,11 +8,16 @@
     "build": "tsc -b && vite-react-ssg build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:axe": "node scripts/axe-check.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
+    "@fontsource-variable/pretendard": "^5.2.2",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/gowun-batang": "^5.3.1",
     "@material-tailwind/react": "^2.1.10",
     "@mui/icons-material": "^6.1.1",
     "@mui/material": "^6.1.1",
@@ -36,6 +41,7 @@
     "@types/react-vertical-timeline-component": "^3.3.6",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
+    "axe-core": "^4.10.0",
     "eslint": "^9.9.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
