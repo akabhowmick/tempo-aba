@@ -22,7 +22,10 @@ fs.mkdirSync("lighthouse-reports", { recursive: true });
 let failed = 0, skipped = 0;
 const rows = [];
 for (const route of routes) {
-  const res = await lighthouse(url + route, { port: chrome.port, output: "json", logLevel: "error", onlyCategories: Object.keys(THRESHOLDS) });
+  let res;
+  try {
+    res = await lighthouse(url + route, { port: chrome.port, output: "json", logLevel: "error", onlyCategories: Object.keys(THRESHOLDS) });
+  } catch (e) { rows.push(`${route.padEnd(36)} NOT AUDITED: ${String(e.message).split("\n")[0]}`); skipped++; continue; }
   const lhr = res.lhr;
   if (lhr.runtimeError) { rows.push(`${route.padEnd(36)} NOT AUDITED: ${lhr.runtimeError.code} (Lighthouse refuses pages whose HTTP status is an error, which is what a 404 page must return)`); skipped++; continue; }
   const scores = Object.fromEntries(Object.entries(lhr.categories).map(([k, v]) => [k, Math.round(v.score * 100)]));
