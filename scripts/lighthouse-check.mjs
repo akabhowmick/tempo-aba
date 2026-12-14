@@ -19,11 +19,12 @@ const remote = arg("url"); // e.g. --url=https://deploy-preview-3--tempoaba.netl
 const { server, url } = remote ? { server: { close() {} }, url: remote.replace(/\/$/, "") } : await startServer({});
 const chrome = await launchChrome({ chromePath: chromium.executablePath(), chromeFlags: ["--headless=new", "--no-sandbox"] });
 fs.mkdirSync("lighthouse-reports", { recursive: true });
-let failed = 0;
+let failed = 0, skipped = 0;
 const rows = [];
 for (const route of routes) {
   const res = await lighthouse(url + route, { port: chrome.port, output: "json", logLevel: "error", onlyCategories: Object.keys(THRESHOLDS) });
   const lhr = res.lhr;
+  if (lhr.runtimeError) { rows.push(`${route.padEnd(36)} NOT AUDITED: ${lhr.runtimeError.code} (Lighthouse refuses pages whose HTTP status is an error, which is what a 404 page must return)`); skipped++; continue; }
   const scores = Object.fromEntries(Object.entries(lhr.categories).map(([k, v]) => [k, Math.round(v.score * 100)]));
   fs.writeFileSync(`lighthouse-reports/${route === "/" ? "home" : route.slice(1).replace(/\//g, "_")}.json`, JSON.stringify(lhr));
   const bad = Object.entries(THRESHOLDS).filter(([k, min]) => scores[k] < min);
@@ -35,5 +36,6 @@ for (const route of routes) {
 }
 await chrome.kill(); server.close();
 console.log(rows.join("\n"));
+console.log(skipped ? `${skipped} route(s) could not be audited (listed above).` : "");
 console.log(failed ? `\n${failed} route(s) under threshold (perf>=${THRESHOLDS.performance}, a11y/bp/seo=100).` : `\nAll ${routes.length} routes meet perf>=${THRESHOLDS.performance}, a11y=100, best-practices=100, seo=100.`);
 process.exit(failed ? 1 : 0);

@@ -1,4 +1,3 @@
-import { Head } from "vite-react-ssg";
 import { Link } from "react-router-dom";
 import { content } from "../../data/content";
 import { Arrow } from "../Shared/CommonSections";
@@ -10,13 +9,8 @@ import { Arrow } from "../Shared/CommonSections";
 export const Hero = () => {
   return (
     <section className="hero on-dark" aria-labelledby="hero-title">
-      {/* The hero photo is the Largest Contentful Paint element: fetch it early, once per breakpoint */}
-      <Head>
-        <link rel="preload" as="image" href={content.hero.heroMobileImage} media="(max-width: 767px)" fetchPriority="high" />
-        <link rel="preload" as="image" href={content.hero.heroImage} media="(min-width: 768px)" fetchPriority="high" />
-      </Head>
-
-      {/* Real <img> (not a CSS background) so it can be prioritized; never lazy-loaded */}
+      {/* Real <img> in the prerendered HTML (not a CSS background) so the preload scanner finds it at once, with fetchpriority high and never lazy.
+          A separate <link rel="preload" media="..."> pair was removed: on a phone it also fetched the 150 KB desktop photo. */}
       <picture id="hero-image" className="absolute inset-0 block">
         <source media="(max-width: 767px)" srcSet={content.hero.heroMobileImage} />
         <img
