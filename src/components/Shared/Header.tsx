@@ -3,10 +3,10 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { FaInstagram, FaTiktok } from "react-icons/fa";
 import { Head } from "vite-react-ssg";
 import { content } from "../../data/content";
-// The two font files every page paints with above the fold: Cormorant 500 (headings) and 600 (wordmark) and the
+// The two font files every page paints with above the fold: Cormorant 600 (headings) and 700 (wordmark) and the
 // Pretendard slice that holds basic Latin (body). Preloaded so text is not painted in a fallback.
-import cormorantUrl from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url";
-import cormorantBoldUrl from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url";
+import cormorantUrl from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url";
+import cormorantBoldUrl from "@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2?url";
 import pretendardLatinUrl from "@fontsource-variable/pretendard/files/pretendard-91-wght-normal.woff2?url";
 
 const INSTAGRAM_URL = "https://www.instagram.com/tempoaba?utm_source=qr";
