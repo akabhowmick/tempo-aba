@@ -118,7 +118,7 @@
   .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: var(--color-on-primary); }
   .btn-outline { background: transparent; color: var(--color-primary); }
   .btn-outline:hover { background: var(--color-primary); color: var(--color-on-primary); }
-  .btn-sm { min-height: 44px; padding: 0 1.25rem; font-size: 0.875rem; }
+  .btn-sm { min-height: 44px; padding: 0 1.25rem; font-size: 0.9375rem; }
   .btn-block { width: 100%; }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
   /* On forest or over the hero photo: a deep-sage fill gets a 1px ivory edge so it stays visible. */
@@ -189,7 +189,7 @@
   .nav-link .chev { width: 10px; height: 10px; transition: transform 0.3s; }
   .nav-link[aria-expanded="true"] .chev { transform: rotate(180deg); }
   .btn-header {
-    min-height: 44px; padding: 0 1.25rem; font-size: 0.875rem; color: var(--hdr-accent); border-color: var(--hdr-accent);
+    min-height: 44px; padding: 0 1.25rem; font-size: 1rem; color: var(--hdr-accent); border-color: var(--hdr-accent);
     background: transparent;
   }
   .btn-header:hover { background: var(--hdr-accent); color: var(--color-surface); }
@@ -228,7 +228,7 @@
   /* ---- Subpage intro band: ivory, breadcrumb, italic eyebrow, H1 ---- */
   .page-intro { background: var(--color-surface-alt); border-bottom: var(--edge) solid var(--color-hairline); padding-block: 3.5rem 4rem; }
   @media (min-width: 768px) { .page-intro { padding-block: 5rem 6rem; } }
-  .crumbs { font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--color-text-muted); }
+  .crumbs { font-size: 0.875rem; letter-spacing: 0.04em; color: var(--color-text-muted); }
   .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; list-style: none; margin: 0; padding: 0; }
   .crumbs li + li::before { content: "/"; margin-right: 0.5rem; color: var(--color-text-muted); }
   .crumbs li { display: flex; align-items: center; min-height: 44px; }
@@ -254,7 +254,7 @@
 
   /* ---- Forms ---- */
   .field-label { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--color-text); }
-  .field-hint { margin-top: 0.25rem; font-size: 0.875rem; color: var(--color-text-muted); }
+  .field-hint { margin-top: 0.25rem; font-size: 0.9375rem; color: var(--color-text-muted); }
   .field-input {
     display: block; width: 100%; padding: 0.9rem 1rem; background: var(--color-white); color: var(--color-text);
     border: var(--edge) solid var(--color-input-border); border-radius: var(--radius); font: inherit; line-height: 1.4;
@@ -262,7 +262,7 @@
   }
   .field-input:focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .field-input[aria-invalid="true"] { border-width: 2px; border-color: var(--color-error); }
-  .field-error { display: flex; align-items: flex-start; gap: 0.4rem; margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 600; color: var(--color-error); }
+  .field-error { display: flex; align-items: flex-start; gap: 0.4rem; margin-top: 0.5rem; font-size: 1rem; font-weight: 600; color: var(--color-error); }
   .status-ok { color: var(--color-success); }
   .status-err { color: var(--color-error); }
 

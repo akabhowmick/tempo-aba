@@ -102,10 +102,10 @@
   --fs-h2:clamp(1.875rem,1.35rem + 2.2vw,3rem);            /* section titles: 30px phone, 48px desktop */
   --fs-h3:clamp(1.3125rem,1.08rem + 0.9vw,1.625rem);       /* card titles: 21px phone, 26px desktop */
   --fs-h4:1.25rem;
-  --fs-lead:clamp(1.0625rem,1rem + 0.3vw,1.125rem);        /* 17px to 18px */
-  --fs-body:1.0625rem;                                     /* 17px */
-  --fs-small:0.9375rem;                                    /* 15px: nav links, card text */
-  --fs-caption:0.8125rem;                                  /* 13px: tracked labels */
+  --fs-lead:clamp(1.125rem,1.05rem + 0.3vw,1.25rem);        /* 18px to 20px */
+  --fs-body:1.125rem;                                      /* 18px */
+  --fs-small:1rem;                                         /* 16px: nav links, card text */
+  --fs-caption:0.875rem;                                   /* 14px: tracked labels */
   --lh-display:1.2;
   --lh-heading:1.32;
   --lh-body:1.75;
