@@ -25,3 +25,6 @@ dist-ssr
 
 updates.md
 SEO_REVIEW.md
+lighthouse-reports/
+test-results/
+*.tsbuildinfo

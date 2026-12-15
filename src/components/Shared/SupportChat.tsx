@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { FieldError } from "./CommonSections";
 import { emailSetUp } from "../../data/content";
 
 function postToFormSubmit(fields: Record<string, string>): Promise<void> {
@@ -167,9 +168,10 @@ export default function SupportChat() {
         ref={fabRef}
         type="button"
         aria-haspopup="dialog"
-        aria-controls="support-chat-dialog"
+        id="chat-fab"
+        aria-controls={open ? "support-chat-dialog" : undefined}
         aria-expanded={open}
-        className="fixed bottom-6 right-6 z-50 rounded-full px-4 py-3 text-white bg-green-800 shadow hover:bg-green-700 focus:outline-none focus:ring"
+        className="btn btn-primary ring-halo fixed bottom-6 right-6 z-50 !min-h-[48px] shadow-lift"
         onClick={() => setOpen(true)}
       >
         Chat
@@ -178,8 +180,8 @@ export default function SupportChat() {
       {/* Modal overlay + dialog */}
       {open && (
         <div
-          aria-hidden="false"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+          role="presentation"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-scrim"
           onMouseDown={(e) => {
             // click outside closes
             if (e.target === e.currentTarget) {
@@ -195,20 +197,20 @@ export default function SupportChat() {
             aria-modal="true"
             aria-labelledby="chat-title"
             aria-describedby="chat-description chat-status"
-            className="w-full max-w-md rounded-xl bg-white p-4 shadow-lg focus:outline-none focus:ring"
+            className="card w-full max-w-md p-6 shadow-lift"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 id="chat-title" className="text-lg font-semibold">
+                <h2 id="chat-title" className="text-h3">
                   Contact Support
                 </h2>
-                <p id="chat-description" className="text-sm text-gray-600">
+                <p id="chat-description" className="text-small text-muted">
                   Send us a note and we’ll reply by email. Please don’t include medical details.
                 </p>
               </div>
               <button
                 type="button"
-                className="rounded-md border px-2 py-1 hover:bg-gray-50 focus:outline-none focus:ring"
+                className="btn btn-outline btn-sm px-3"
                 onClick={() => {
                   setOpen(false);
                   fabRef.current?.focus();
@@ -224,87 +226,73 @@ export default function SupportChat() {
               role="status"
               aria-live="polite"
               aria-atomic="true"
-              className="mt-2 min-h-[1.25rem] text-sm"
+              className="mt-2 min-h-[1.25rem] text-small"
             >
               {status && <p>{status}</p>}
             </div>
 
             <form className="mt-3 space-y-3" onSubmit={handleSubmit} noValidate>
               <div>
-                <label htmlFor="chat-name" className="block text-sm font-medium">
+                <label htmlFor="chat-name" className="field-label">
                   Name
                 </label>
                 <input
                   id="chat-name"
                   name="name"
                   type="text"
-                  className="mt-1 w-full rounded-md border px-3 py-2 focus:outline-none focus:ring"
+                  className="field-input mt-1"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? "chat-name-error" : undefined}
                 />
                 {errors.name && (
-                  <p
-                    id="chat-name-error"
-                    role="alert"
-                    className="mt-1 text-sm text-red-600"
-                  >
-                    {errors.name}
-                  </p>
+                  <FieldError id="chat-name-error">{errors.name}</FieldError>
                 )}
               </div>
 
               <div>
-                <label htmlFor="chat-email" className="block text-sm font-medium">
+                <label htmlFor="chat-email" className="field-label">
                   Email
                 </label>
                 <input
                   id="chat-email"
                   name="email"
                   type="email"
-                  className="mt-1 w-full rounded-md border px-3 py-2 focus:outline-none focus:ring"
+                  className="field-input mt-1"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   aria-invalid={!!errors.email}
                   aria-describedby={errors.email ? "chat-email-error" : undefined}
                 />
                 {errors.email && (
-                  <p
-                    id="chat-email-error"
-                    role="alert"
-                    className="mt-1 text-sm text-red-600"
-                  >
-                    {errors.email}
-                  </p>
+                  <FieldError id="chat-email-error">{errors.email}</FieldError>
                 )}
               </div>
 
               <div>
-                <label htmlFor="chat-msg" className="block text-sm font-medium">
+                <label htmlFor="chat-msg" className="field-label">
                   Message
                 </label>
                 <textarea
                   id="chat-msg"
                   name="message"
                   rows={4}
-                  className="mt-1 w-full rounded-md border px-3 py-2 focus:outline-none focus:ring"
+                  className="field-input mt-1"
                   value={msg}
                   onChange={(e) => setMsg(e.target.value)}
                   aria-invalid={!!errors.msg}
                   aria-describedby={errors.msg ? "chat-msg-error" : undefined}
                 />
                 {errors.msg && (
-                  <p id="chat-msg-error" role="alert" className="mt-1 text-sm text-red-600">
-                    {errors.msg}
-                  </p>
+                  <FieldError id="chat-msg-error">{errors.msg}</FieldError>
                 )}
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-1">
                 <button
                   type="button"
-                  className="rounded-md border px-3 py-2 hover:bg-gray-50 focus:outline-none focus:ring"
+                  className="btn btn-outline btn-sm"
                   onClick={() => {
                     setOpen(false);
                     fabRef.current?.focus();
@@ -315,7 +303,7 @@ export default function SupportChat() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-md bg-green-800 px-3 py-2 text-white hover:bg-green-700 disabled:opacity-60 focus:outline-none focus:ring"
+                  className="btn btn-primary btn-sm"
                 >
                   {submitting ? "Sending…" : "Send"}
                 </button>

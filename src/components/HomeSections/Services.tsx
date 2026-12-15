@@ -1,17 +1,17 @@
 import { content } from "../../data/content";
 import { ServiceCard } from "./ServiceCard";
-import { SectionTitle } from "../Shared/CommonSections";
-
-const services = content.services.serviceList.map((service) => {
-  return <ServiceCard key={service.cardTitle} service={service} />;
-});
+import { SectionHead } from "../Shared/CommonSections";
 
 export const Services: React.FC = () => {
   return (
-    <section className="py-16 px-4">
-      <SectionTitle title={content.services.title} />
-      <div className="p-4 flex flex-wrap justify-center gap-8 mt-12 lg:grid lg:grid-cols-3 lg:gap-8 lg:max-w-7xl lg:mx-auto">
-        {services}
+    <section className="section" aria-labelledby="services-title">
+      <div className="wrap">
+        <SectionHead no="01" id="services-title" title={content.services.title} />
+        <ul className="mt-14 grid gap-x-10 gap-y-16 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
+          {content.services.serviceList.map((service) => (
+            <ServiceCard key={service.cardTitle} service={service} />
+          ))}
+        </ul>
       </div>
     </section>
   );

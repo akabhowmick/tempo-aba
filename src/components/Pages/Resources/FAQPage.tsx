@@ -1,7 +1,5 @@
-import React, { useState } from "react";
-import { Accordion, AccordionSummary, AccordionDetails, Typography } from "@mui/material";
-import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
-import { SubPageTitle } from "../../Shared/CommonSections";
+import React from "react";
+import { PageIntro } from "../../Shared/CommonSections";
 import { pageBanners } from "../../../data/content";
 import { faqItems } from "../../../data/faqItems";
 import { ReviewedBy } from "../../Shared/ReviewedBy";
@@ -9,50 +7,36 @@ import { RelatedPages } from "../../Shared/RelatedPages";
 import { JsonLd } from "../../Shared/JsonLd";
 import { faqPageSchema } from "../../../seo/structuredData";
 
+// Native <details>: keyboard and screen-reader behavior come from the platform, and the answers stay
+// in the prerendered HTML.
 const FaqPage: React.FC = () => {
-  const [expanded, setExpanded] = useState<string | false>(false);
-
-  const handleChange = (panel: string) => (_event: React.SyntheticEvent, isExpanded: boolean) => {
-    setExpanded(isExpanded ? panel : false);
-  };
-
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <JsonLd data={faqPageSchema(faqItems)} />
-      <section className="flex-1 py-12" role="region" aria-label="Frequently Asked Questions">
-        <div className="container mx-auto px-8">
-          <SubPageTitle pageBannerInfo={pageBanners.faq} />
-          <div className="space-y-4 py-8">
+      <PageIntro pageBannerInfo={pageBanners.faq} />
+      <section className="section" aria-label="Frequently Asked Questions">
+        <div className="wrap wrap-narrow">
+          <div className="rule-strong">
             {faqItems.map((item, index) => (
-              <Accordion
-                key={index}
-                slotProps={{ heading: { component: "h2" } }}
-                expanded={expanded === `panel${index}`}
-                onChange={handleChange(`panel${index}`)}
-              >
-                <AccordionSummary
-                  expandIcon={<ArrowDownwardIcon />}
-                  aria-controls={`panel${index}bh-content`}
-                  id={`panel${index}bh-header`}
-                  className="border-none shadow-none rounded-md"
-                >
-                  <Typography className="semibold">
+              <details key={item.question} className="faq rule first:border-t-0">
+                <summary className="flex min-h-[44px] items-baseline gap-4 py-6 md:py-7">
+                  <h2 className="flex-1 text-h4">
                     {index + 1}. {item.question}
-                  </Typography>
-                </AccordionSummary>
-                <AccordionDetails className="border-none shadow-none rounded-md">
-                  <Typography>{item.answer}</Typography>
-                </AccordionDetails>
-              </Accordion>
+                  </h2>
+                  <svg className="plus h-4 w-4 shrink-0 self-center text-accent" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
+                    <path d="M8 0v16M0 8h16" />
+                  </svg>
+                </summary>
+                <p className="pb-8 text-body">{item.answer}</p>
+              </details>
             ))}
           </div>
           <ReviewedBy name="TODO(reviewer name)" date="TODO(review date)" />
         </div>
       </section>
       <RelatedPages paths={["/resources/insurance", "/about/methods", "/contact"]} />
-    </div>
+    </>
   );
 };
-
 
 export default FaqPage;

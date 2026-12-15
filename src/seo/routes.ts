@@ -22,7 +22,7 @@ export const serviceSlugs = [
   "home",
   "community",
   "school",
-  "parentTraining",
+  "parenttraining",
   "transition",
   "behavior",
 ] as const;
@@ -46,7 +46,7 @@ const serviceMeta: Record<string, RouteMeta> = {
     description:
       "BCBA-led school consultation: classroom set-up, educator training, assessments, IEP support, and behavior intervention for inclusive classrooms.",
   },
-  parentTraining: {
+  parenttraining: {
     title: "ABA Parent Training and Workshops",
     description:
       "ABA parent training that helps skills generalize to natural settings, reduces stress, and makes daily life easier for the whole family.",
@@ -167,7 +167,7 @@ const breadcrumbLabels: Record<string, string> = {
   "/services/home": "Home Based ABA",
   "/services/community": "Community Based ABA",
   "/services/school": "In-School Consultation",
-  "/services/parentTraining": "Parent Training and Workshops",
+  "/services/parenttraining": "Parent Training and Workshops",
   "/services/transition": "Transition to Adulthood",
   "/services/behavior": "Behavioral Consultation",
   "/legal": "Legal and Privacy",

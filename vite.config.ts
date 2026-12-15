@@ -45,8 +45,8 @@ export default defineConfig({
     },
     onFinished: writeSitemap,
   },
-  // Prerendering runs in Node; bundle these so their extensionless ESM imports resolve
+  // Prerendering runs in Node; bundle this so its extensionless ESM imports resolve
   ssr: {
-    noExternal: [/^@mui\//, /^@emotion\//, "react-vertical-timeline-component"],
+    noExternal: ["react-vertical-timeline-component"],
   },
 })

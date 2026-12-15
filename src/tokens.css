@@ -1,0 +1,143 @@
+/* TEMPO brand tokens, "TEMPO direction". Shared by tempo-academy and tempo-aba: everything above the
+   "SITE-SPECIFIC" marker at the bottom must stay byte-for-byte identical across both sites.
+   Full rules: BRAND.md at the repo root.
+
+   The ONLY place color values live. Everything else uses var(--color-*).
+   Contrast is checked by `npm run check:contrast` (scripts/check-contrast.mjs).
+   Two files cannot read CSS variables and repeat hex values: index.html (<meta name="theme-color">)
+   and public/site.webmanifest. Keep in sync (the check enforces it).
+
+   Surface rule:
+   - page, warm-ivory and soft-green are the LIGHT surfaces. Sections alternate between them.
+   - forest is the ONE dark surface: the hero, one brand band per page, and the footer. Nothing else.
+   - deep-sage is for buttons, links and accents, on light surfaces. It is never a large surface.
+   - sage is decoration only (borders, dividers, illustration fills). Never text or a button fill.
+
+   - page       #FBF8F2  page background; header on inner pages.
+   - ink        #26302D  body text and headings.
+   - warm-ivory #F5EDE0  alternate sections, subpage intro band, forms, footer text.
+   - soft-green #DCE9DF  alternate sections.
+   - forest     #23413B  dark anchor: footer, brand band, hero tint base.
+   - deep-sage  #3F6B63  buttons (white text), links, accents, focus rings on light surfaces.
+   - sage       #568B82  decoration only. White on it is ~3.9:1, so never behind text. */
+:root{
+  /* ---- Palette (source of truth) ---- */
+  --color-page:#FBF8F2;
+  --color-ink:#26302D;
+  --color-warm-ivory:#F5EDE0;
+  --color-soft-green:#DCE9DF;
+  --color-forest:#23413B;
+  --color-deep-sage:#3F6B63;
+  --color-sage:#568B82;
+
+  /* ---- Neutrals and status that sit outside the palette ---- */
+  --color-white:#FFFFFF;
+  --color-deep-sage-dark:#335750;   /* hover for deep-sage fills and links: darker, never lighter */
+  --color-gray-muted:#5A5A5A;       /* secondary text on light surfaces */
+  --color-error:#B3261E;            /* 6.5:1 on white, 6.2:1 on page, 5.6:1 on ivory, 5.2:1 on soft-green. Pair with an icon + message text. */
+
+  /* ---- Semantic aliases: components use these ---- */
+  --color-text:var(--color-ink);
+  --color-text-muted:var(--color-gray-muted);
+  --color-heading:var(--color-ink);
+  --color-link:var(--color-deep-sage);
+  --color-link-hover:var(--color-deep-sage-dark);
+  --color-accent:var(--color-deep-sage);           /* eyebrow labels, section numbers, icons */
+  --color-primary:var(--color-deep-sage);          /* button fill; text on it is --color-on-primary */
+  --color-primary-hover:var(--color-deep-sage-dark);
+  --color-on-primary:var(--color-white);
+  --color-surface:var(--color-page);               /* default section and page background */
+  --color-surface-alt:var(--color-warm-ivory);     /* alternate section, subpage intro band */
+  --color-surface-green:var(--color-soft-green);   /* alternate section */
+  --color-surface-dark:var(--color-forest);        /* hero, brand band, footer: nothing else */
+  --color-card:var(--color-page);                  /* cards sitting on ivory and soft-green sections */
+  --color-focus:var(--color-deep-sage);            /* 2px ring, 2px offset, on every light surface */
+  --color-success:var(--color-deep-sage);          /* status: success. Pair with an icon or text, not color alone. */
+  --color-input-border:var(--color-deep-sage);     /* 5.7:1 on page, 5.2:1 on ivory, 4.8:1 on soft-green (needs 3:1) */
+
+  /* On forest (hero, brand band, footer) */
+  --color-on-dark:var(--color-white);              /* hero and band headings, header links over the hero */
+  --color-on-dark-warm:var(--color-warm-ivory);    /* footer text, band text. Never dimmed with opacity. */
+  --color-focus-on-dark:var(--color-warm-ivory);   /* a deep-sage ring would vanish on forest */
+  --color-edge-on-dark:var(--color-warm-ivory);    /* 1px edge that keeps a deep-sage button visible on forest */
+
+  /* Decorative only (never carries text): hairlines, dividers, shadows. Low opacity on purpose. */
+  --color-hairline:color-mix(in srgb,var(--color-ink) 16%,transparent);
+  --color-hairline-faint:color-mix(in srgb,var(--color-ink) 10%,transparent);
+  --color-hairline-strong:color-mix(in srgb,var(--color-ink) 42%,transparent);
+  --color-hairline-on-dark:color-mix(in srgb,var(--color-warm-ivory) 24%,transparent);
+  --color-divider-sage:color-mix(in srgb,var(--color-sage) 45%,transparent);
+  --color-header-bg:color-mix(in srgb,var(--color-page) 94%,transparent);
+  --shadow-menu:0 24px 40px -24px color-mix(in srgb,var(--color-forest) 35%,transparent);
+  --shadow-lift:0 18px 36px -22px color-mix(in srgb,var(--color-forest) 45%,transparent);
+}
+
+/* ================================================================================
+   SITE-SPECIFIC: tempo-aba. Tokens below exist only on this site. Do not copy them to tempo-academy.
+   Everything above this line is shared and byte-for-byte identical across sites.
+   ================================================================================ */
+/* Metric-matched fallbacks: until a web font arrives, text is set in a local font stretched to the same width
+   and line box, so the swap does not move anything (CLS) or reflow the header. Numbers come from
+   measured once from the font files; re-measure if a font file changes. */
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Times New Roman"), local("TimesNewRoman"), local("Times");
+  size-adjust: 96.93%; ascent-override: 95.33%; descent-override: 29.61%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Pretendard Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 100.55%; ascent-override: 94.7%; descent-override: 23.99%; line-gap-override: 0%;
+}
+
+:root{
+  /* ---- Type ----
+     Cormorant Garamond (regular weight only) for headings, Pretendard Variable for body, Gowun Batang
+     as the Korean fallback for headings. All three are self-hosted through npm (@fontsource). */
+  --font-display:"Cormorant Garamond","Cormorant Garamond Fallback","Gowun Batang",Georgia,"Times New Roman",serif;
+  --font-body:"Pretendard Variable","Pretendard Fallback",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --fs-hero:clamp(2.75rem,1.55rem + 4.6vw,4.75rem);        /* 44px phone, 76px from ~1110px up */
+  --fs-h1:clamp(2.5rem,1.7rem + 3vw,4rem);                 /* subpage H1: 40px phone, 64px desktop */
+  --fs-h2:clamp(1.875rem,1.35rem + 2.2vw,3rem);            /* section titles: 30px phone, 48px desktop */
+  --fs-h3:clamp(1.3125rem,1.08rem + 0.9vw,1.625rem);       /* card titles: 21px phone, 26px desktop */
+  --fs-h4:1.25rem;
+  --fs-lead:clamp(1.0625rem,1rem + 0.3vw,1.125rem);        /* 17px to 18px */
+  --fs-body:1.0625rem;                                     /* 17px */
+  --fs-small:0.9375rem;                                    /* 15px: nav links, card text */
+  --fs-caption:0.8125rem;                                  /* 13px: tracked labels */
+  --lh-display:1.2;
+  --lh-heading:1.32;
+  --lh-body:1.75;
+  --tracking-display:-0.02em;
+  --tracking-label:0.14em;       /* numbered section labels (01, 02) */
+  --tracking-eyebrow:0.28em;     /* small caps line above a hero heading */
+
+  /* ---- Layout ---- */
+  --wrap:1280px;
+  --gutter:1.25rem;              /* 20px phone */
+  --gutter-md:2.5rem;            /* 40px from 768px */
+  --section-pad:5rem;            /* 80px phone */
+  --section-pad-md:9rem;         /* 144px from 768px */
+  --space-header-gap:2rem;       /* breathing room between the header and the first thing under it */
+  --radius:0;                    /* square corners everywhere: buttons, cards, inputs, photos */
+  --edge:1px;                    /* hairline thickness */
+  --header-height:4.25rem;        /* 68px minimum bar height. rem, so it grows with text size */
+  --header-clearance:max(var(--header-height),var(--header-height-live,0px));   /* the larger of the token and the bar as rendered (Header.tsx sets --header-height-live) */
+
+  /* ---- Colors only this site uses ---- */
+  --color-black:#000000;                           /* only ever mixed to transparent: scrims and text shadows */
+  --color-scrim:color-mix(in srgb,var(--color-black) 40%,transparent);   /* behind modal dialogs */
+  /* Hero tint, top to bottom, in forest. check:contrast composites these stops over the real hero
+     photos at the sizes the hero renders and fails if white text would drop under 4.5:1 (3:1 for large
+     text) at any sampled point. Tune the percentages, never the color. */
+  --overlay-hero:linear-gradient(180deg,
+    color-mix(in srgb,var(--color-forest) 80%,transparent) 0%,
+    color-mix(in srgb,var(--color-forest) 70%,transparent) 20%,
+    color-mix(in srgb,var(--color-forest) 72%,transparent) 45%,
+    color-mix(in srgb,var(--color-forest) 84%,transparent) 70%,
+    color-mix(in srgb,var(--color-forest) 92%,transparent) 100%);
+}
+@media (min-width:768px){
+  :root{--header-height:5.25rem;}   /* 84px */
+}

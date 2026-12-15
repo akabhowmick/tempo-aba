@@ -29,25 +29,25 @@ export const missionContent = {
     title: "Our Guiding Principles:",
     principles: [
       {
-        icon: <FaHandsHelping className="text-green-700 w-9 h-9" />,
+        icon: <FaHandsHelping className="h-9 w-9 shrink-0 text-accent" aria-hidden="true" />,
         title: "Collaboration",
         description:
           "Collaboration among service providers and caregivers is essential in the implementation and success of treatment plans.",
       },
       {
-        icon: <FaUserGraduate className="text-blue-800 w-9 h-9" />,
+        icon: <FaUserGraduate className="h-9 w-9 shrink-0 text-accent" aria-hidden="true" />,
         title: "Individualized Learning",
         description:
           "Each child’s unique background, strengths, learning styles, and interests plays an integral role in the development of an effective individualized treatment plan.",
       },
       {
-        icon: <FaClipboardCheck className="text-red-500 w-9 h-9" />,
+        icon: <FaClipboardCheck className="h-9 w-9 shrink-0 text-accent" aria-hidden="true" />,
         title: "Comprehensive Assessments",
         description:
           "Comprehensive, varied, and ongoing assessments are necessary in the development and refinement of service plans.",
       },
       {
-        icon: <FaChartLine className="text-purple-600 w-9 h-9" />,
+        icon: <FaChartLine className="h-9 w-9 shrink-0 text-accent" aria-hidden="true" />,
         title: "Research-Based Decisions",
         description:
           "Successful treatment plans are built upon research-based and data-driven decisions.",
