@@ -52,7 +52,7 @@ export const content = {
           { name: "In-School Consultation", path: "/services/school" },
           { name: "Community Based ABA", path: "/services/community" },
           // { name: "Center-Based ABA", path: "/services/center" },
-          { name: "Parent Training and Workshops", path: "/services/parentTraining" },
+          { name: "Parent Training and Workshops", path: "/services/parenttraining" },
           { name: "Transition to Adulthood", path: "/services/transition" },
           { name: "Behavioral Consultation", path: "/services/behavior" },
         ],
@@ -117,7 +117,7 @@ export const content = {
         cardDescription:
           "We integrate community outings into your child’s program to support real-world skill development.",
         cardImage: serviceImage5,
-        cardLink: "/services/parentTraining", // Link to the specific service page
+        cardLink: "/services/parenttraining", // Link to the specific service page
       },
       {
         cardTitle: "Transition to Adulthood",
@@ -249,7 +249,7 @@ export const servicesData = {
     image: servicePageImage3,
     imageAlt: "Two smiling children doing schoolwork with their teacher at a classroom table",
   },
-  parentTraining: {
+  parenttraining: {
     title: "Parent Training and Workshops",
     description: `ABA parent training is a vital component of any ABA program. It equips parents with essential skills to promote generalization, enhance functioning in natural settings, and reduce stress, ultimately creating a more enjoyable and fulfilling life for the entire family`,
     image: servicePageImage4,

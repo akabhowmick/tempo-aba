@@ -7,7 +7,8 @@ import { ContentSection } from "../About/ContentSection";
 // Service Component (Dynamic based on learner type)
 export const ServicePage = () => {
   const { learnerType } = useParams<{ learnerType: string }>();
-  const service = servicesData[learnerType as keyof typeof servicesData];
+  const key = Object.keys(servicesData).find((k) => k === learnerType?.toLowerCase()) as keyof typeof servicesData | undefined;
+  const service = key ? servicesData[key] : undefined;
 
   if (!service) {
     return <p className="section text-center text-h3">Service not found</p>;
