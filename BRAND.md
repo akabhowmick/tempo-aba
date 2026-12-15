@@ -94,10 +94,9 @@ White text on photos is measured pixel by pixel on the rendered page.
 
 | Command | What it proves |
 |---|---|
-| `npm run check:contrast` | every token pair, footer floor, hero overlay math over the photo files, and (second half) the pixels a real browser renders behind every hero and header text box at 12 widths, landscape phone and extra hero heights |
-| `npm run check:content` | visible text and image alt on every route match production; anything else must be in `qa/content-allowlist.json` (approved only) |
-| `npm run qa` | Playwright: every route x 12 widths + landscape x Chromium/WebKit x stress modes (200% zoom, 24px and 32px root font, WCAG 1.4.12 text spacing, 320@400% reflow, web fonts blocked, forced colors, prefers-contrast) x states (menu open/closed, dropdowns, form errors, chat); keyboard pass; semantics; links; axe; SEO |
-| `npm run qa:screenshots` | `/qa-screenshots` and a contact sheet |
+| `npm run check:contrast` | every token pair, footer floor and hero overlay math over the photo files (static, no browser needed) |
+
+Before a launch, look at the site on a real phone with the text size turned up one notch, and run Lighthouse and axe by hand on the pages that changed.
 
 Accessibility CSS: `@media (forced-colors: active)` drops the hero photo for Canvas and makes borders carry buttons;
 `@media (prefers-contrast: more)` turns hairlines into ink. Floating controls (skip link, Chat) use a two-tone ring

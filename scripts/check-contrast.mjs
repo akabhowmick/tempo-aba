@@ -8,7 +8,7 @@
 //   3. Footer: every footer text color is solid and at least as bright as white at 82% on forest; no opacity.
 //   4. Hero: the forest overlay (--overlay-hero) composited over the REAL hero photos at several hero
 //      heights, desktop and mobile; white text must pass at the lightest sampled pixel in each text zone.
-//      (scripts/axe-check.mjs repeats this on the rendered page.)
+//      
 //   5. className and index.css scans: color + background that sit together are resolved and checked.
 //   6. Guard rails: sage is never text or a fill behind text; no raw colors outside tokens.css; no stock
 //      Tailwind palette classes; no opacity dimming of text; theme-color and webmanifest match the tokens.
@@ -156,7 +156,7 @@ let heroSamples = 0;
   const content = read("src/data/content.ts");
   const photos = {
     desktop: { file: "src/assets/siteImages/home/IMG_5457.webp", key: "heroImage", w: 1280, heights: [720, 800, 900, 1080],
-      // Zones measured from the rendered hero (axe-check measures the real elements too). x ranges are the text column.
+      // Zones measured from the rendered hero. x ranges are the text column.
       zones: (h) => [
         { name: "header row (nav links, 15px)", x: [0, 1280], y: [0, 84], need: 4.5 },
         { name: "hero text block (eyebrow, H1, lead)", x: [40, 700], y: [h - 520, h - 90], need: 4.5 },

@@ -25,9 +25,6 @@ dist-ssr
 
 updates.md
 SEO_REVIEW.md
-qa/.proposal.json
-qa-screenshots/
-qa/.cache/
 lighthouse-reports/
 test-results/
-
+*.tsbuildinfo
