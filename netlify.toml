@@ -1,12 +1,13 @@
 # Security headers for every response. Build settings are not set here: Netlify's UI owns them.
 #
-# script-src keeps 'unsafe-inline' because vite-react-ssg writes two small inline <script> blocks per page
-# (router hydration data and the build hash) whose text changes every build, so a fixed hash is impossible.
-# To drop it, generate per-page sha256 hashes in a post-build step. style-src keeps it for React style="" attributes.
+# The Content-Security-Policy is NOT in this file. vite-react-ssg writes two inline <script> blocks per page
+# (router hydration data, which varies by route, and a build hash, which changes every build), so the policy
+# needs their sha256 hashes. scripts/csp-hashes.mjs computes them after every build and writes dist/_headers,
+# which is where the policy lives (script-src 'self' + hashes, no 'unsafe-inline'; style-src keeps
+# 'unsafe-inline' for React style="" attributes). Every other header stays here.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
