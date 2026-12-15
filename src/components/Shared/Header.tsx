@@ -28,6 +28,7 @@ export const Header = () => {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -104,12 +105,21 @@ export const Header = () => {
     };
   }, [menuOpen, openSub]);
 
+  // Home: the header is fixed and transparent at the top of the page, then turns solid once scrolled.
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+
   const go = () => window.scrollTo(0, 0);
   const isCurrent = (path?: string) => (path && pathname.replace(/\/$/, "") === path ? ("page" as const) : undefined);
   const sectionActive = (item: (typeof content.header.navItems)[number]) =>
     !!item.submenu?.some((s) => pathname.startsWith(s.path));
 
-  const headerClass = ["site-header", isHome ? "site-header--hero" : "", menuOpen ? "site-header--open" : ""]
+  const headerClass = ["site-header", isHome ? "site-header--hero" : "", isHome && !scrolled ? "site-header--clear" : "", menuOpen ? "site-header--open" : ""]
     .filter(Boolean)
     .join(" ");
 

@@ -140,7 +140,7 @@
 
   /* ---- Header ----
      Inner pages: sticky, page color at 94% + 8px blur, ink links, hairline underneath.
-     Home: absolute and transparent over the hero photo, white links.
+     Home: fixed, transparent over the hero photo at the top of the page (white links), solid once scrolled.
      Mobile menu open: solid ivory with ink text, on every page. */
   .site-header {
     --hdr-fg: var(--color-ink); --hdr-accent: var(--color-primary);
@@ -148,9 +148,11 @@
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     border-bottom: var(--edge) solid var(--color-hairline); color: var(--hdr-fg);
   }
-  .site-header--hero {
+  .site-header--hero { position: fixed; inset-inline: 0; top: 0; }
+  /* Transparent only while the page is at the top; once scrolled it turns solid (Header.tsx drops this class). */
+  .site-header--clear {
     --hdr-fg: var(--color-on-dark); --hdr-accent: var(--color-on-dark); --ring: var(--color-focus-on-dark);
-    position: absolute; inset-inline: 0; top: 0; background: transparent;
+    background: transparent;
     -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent;
   }
   .site-header--open {
@@ -158,7 +160,7 @@
     position: sticky; background: var(--color-surface-alt); -webkit-backdrop-filter: none; backdrop-filter: none;
     border-bottom-color: var(--color-hairline);
   }
-  .site-header--hero.site-header--open { position: absolute; }
+  .site-header--hero.site-header--open { position: fixed; }
   /* Desktop nav vs hamburger is decided by the HEADER's own width in em, not the viewport in px. em follows the
      root font size, so a user with larger text (or a 24px root) gets the hamburger sooner instead of a nav
      that no longer fits. The JS in Header.tsx closes a stale open menu when the bar crosses this line. */
@@ -191,8 +193,8 @@
     background: transparent;
   }
   .btn-header:hover { background: var(--hdr-accent); color: var(--color-surface); }
-  .site-header--hero .btn-header:hover { color: var(--color-forest); }
-  .site-header--hero:not(.site-header--open) .btn-header:hover { color: var(--color-forest); }
+  .site-header--clear .btn-header:hover { color: var(--color-forest); }
+  .site-header--clear:not(.site-header--open) .btn-header:hover { color: var(--color-forest); }
   .dropdown {
     position: absolute; left: 0; top: 100%; min-width: 15rem; padding: 0.5rem 0; z-index: 60;
     background: var(--color-surface-alt); color: var(--color-ink); border: var(--edge) solid var(--color-hairline); box-shadow: var(--shadow-menu);
