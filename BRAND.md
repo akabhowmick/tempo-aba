@@ -104,5 +104,6 @@ Accessibility CSS: `@media (forced-colors: active)` drops the hero photo for Can
 
 ## tempo-aba only (below the marker in `tokens.css`)
 
-`--color-black` (only mixed to transparent), `--color-scrim` (behind dialogs) and `--overlay-hero` (the hero
-tint). The overlay percentages may be tuned; the color may not.
+The font stacks and metric-matched fallbacks, the type scale, layout and header-height tokens, `--color-black` (only mixed to
+transparent), `--color-scrim` (behind dialogs) and `--overlay-hero` (the hero tint, tuned to this site's hero photo). The overlay
+percentages may be tuned; the color may not. Everything above the marker (all colors and hairlines) is shared with tempo-academy.

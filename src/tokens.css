@@ -2,7 +2,7 @@
    "SITE-SPECIFIC" marker at the bottom must stay byte-for-byte identical across both sites.
    Full rules: BRAND.md at the repo root.
 
-   Color values live here and nowhere else. Everything else uses var(--color-*).
+   The ONLY place color values live. Everything else uses var(--color-*).
    Contrast is checked by `npm run check:contrast` (scripts/check-contrast.mjs).
    Two files cannot read CSS variables and repeat hex values: index.html (<meta name="theme-color">)
    and public/site.webmanifest. Keep in sync (the check enforces it).
@@ -10,31 +10,16 @@
    Surface rule:
    - page, warm-ivory and soft-green are the LIGHT surfaces. Sections alternate between them.
    - forest is the ONE dark surface: the hero, one brand band per page, and the footer. Nothing else.
-   - deep-sage is for buttons (white text), links and accents, on light surfaces. Never a large surface.
-   - sage is decoration only: borders, dividers, illustration fills. Never text, never a button fill
-     (white on it is ~3.9:1).
+   - deep-sage is for buttons, links and accents, on light surfaces. It is never a large surface.
+   - sage is decoration only (borders, dividers, illustration fills). Never text or a button fill.
 
    - page       #FBF8F2  page background; header on inner pages.
    - ink        #26302D  body text and headings.
-   - warm-ivory #F5EDE0  alternate sections, subpage intro band, header when the mobile menu is open.
+   - warm-ivory #F5EDE0  alternate sections, subpage intro band, forms, footer text.
    - soft-green #DCE9DF  alternate sections.
-   - forest     #23413B  footer, brand band, hero tint base.
-   - deep-sage  #3F6B63  buttons, links, accents, focus rings on light surfaces.
-   - sage       #568B82  decoration only. */
-/* Metric-matched fallbacks: until a web font arrives, text is set in a local font stretched to the same width
-   and line box, so the swap does not move anything (CLS) or reflow the header. Numbers come from
-   `node scripts/font-metrics.mjs`; rerun it if a font file changes. */
-@font-face {
-  font-family: "Cormorant Garamond Fallback";
-  src: local("Times New Roman"), local("TimesNewRoman"), local("Times");
-  size-adjust: 96.93%; ascent-override: 95.33%; descent-override: 29.61%; line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Pretendard Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
-  size-adjust: 100.55%; ascent-override: 94.7%; descent-override: 23.99%; line-gap-override: 0%;
-}
-
+   - forest     #23413B  dark anchor: footer, brand band, hero tint base.
+   - deep-sage  #3F6B63  buttons (white text), links, accents, focus rings on light surfaces.
+   - sage       #568B82  decoration only. White on it is ~3.9:1, so never behind text. */
 :root{
   /* ---- Palette (source of truth) ---- */
   --color-page:#FBF8F2;
@@ -49,7 +34,7 @@
   --color-white:#FFFFFF;
   --color-deep-sage-dark:#335750;   /* hover for deep-sage fills and links: darker, never lighter */
   --color-gray-muted:#5A5A5A;       /* secondary text on light surfaces */
-  --color-error:#B3261E;            /* 6.2:1 on page, 5.2:1 on soft-green. Paired with a warning icon + message text. */
+  --color-error:#B3261E;            /* 6.5:1 on white, 6.2:1 on page, 5.6:1 on ivory, 5.2:1 on soft-green. Pair with an icon + message text. */
 
   /* ---- Semantic aliases: components use these ---- */
   --color-text:var(--color-ink);
@@ -68,23 +53,44 @@
   --color-card:var(--color-page);                  /* cards sitting on ivory and soft-green sections */
   --color-focus:var(--color-deep-sage);            /* 2px ring, 2px offset, on every light surface */
   --color-success:var(--color-deep-sage);          /* status: success. Pair with an icon or text, not color alone. */
-  --color-input-border:var(--color-deep-sage);     /* 5.7:1 on page, 4.8:1 on soft-green (needs 3:1) */
+  --color-input-border:var(--color-deep-sage);     /* 5.7:1 on page, 5.2:1 on ivory, 4.8:1 on soft-green (needs 3:1) */
 
   /* On forest (hero, brand band, footer) */
   --color-on-dark:var(--color-white);              /* hero and band headings, header links over the hero */
-  --color-on-dark-warm:var(--color-warm-ivory);    /* footer and band text. Never dimmed with opacity. */
+  --color-on-dark-warm:var(--color-warm-ivory);    /* footer text, band text. Never dimmed with opacity. */
   --color-focus-on-dark:var(--color-warm-ivory);   /* a deep-sage ring would vanish on forest */
   --color-edge-on-dark:var(--color-warm-ivory);    /* 1px edge that keeps a deep-sage button visible on forest */
 
   /* Decorative only (never carries text): hairlines, dividers, shadows. Low opacity on purpose. */
   --color-hairline:color-mix(in srgb,var(--color-ink) 16%,transparent);
+  --color-hairline-faint:color-mix(in srgb,var(--color-ink) 10%,transparent);
   --color-hairline-strong:color-mix(in srgb,var(--color-ink) 42%,transparent);
   --color-hairline-on-dark:color-mix(in srgb,var(--color-warm-ivory) 24%,transparent);
   --color-divider-sage:color-mix(in srgb,var(--color-sage) 45%,transparent);
   --color-header-bg:color-mix(in srgb,var(--color-page) 94%,transparent);
   --shadow-menu:0 24px 40px -24px color-mix(in srgb,var(--color-forest) 35%,transparent);
   --shadow-lift:0 18px 36px -22px color-mix(in srgb,var(--color-forest) 45%,transparent);
+}
 
+/* ================================================================================
+   SITE-SPECIFIC: tempo-aba. Tokens below exist only on this site. Do not copy them to tempo-academy.
+   Everything above this line is shared and byte-for-byte identical across sites.
+   ================================================================================ */
+/* Metric-matched fallbacks: until a web font arrives, text is set in a local font stretched to the same width
+   and line box, so the swap does not move anything (CLS) or reflow the header. Numbers come from
+   measured once from the font files; re-measure if a font file changes. */
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Times New Roman"), local("TimesNewRoman"), local("Times");
+  size-adjust: 96.93%; ascent-override: 95.33%; descent-override: 29.61%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Pretendard Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 100.55%; ascent-override: 94.7%; descent-override: 23.99%; line-gap-override: 0%;
+}
+
+:root{
   /* ---- Type ----
      Cormorant Garamond (regular weight only) for headings, Pretendard Variable for body, Gowun Batang
      as the Korean fallback for headings. All three are self-hosted through npm (@fontsource). */
@@ -118,16 +124,8 @@
   --edge:1px;                    /* hairline thickness */
   --header-height:4.25rem;        /* 68px minimum bar height. rem, so it grows with text size */
   --header-clearance:max(var(--header-height),var(--header-height-live,0px));   /* the larger of the token and the bar as rendered (Header.tsx sets --header-height-live) */
-}
-@media (min-width:768px){
-  :root{--header-height:5.25rem;}   /* 84px */
-}
 
-:root{
-  /* ================================================================================================
-     SITE-SPECIFIC: tempo-aba. Tokens below exist only on this site. Do not copy them to tempo-academy.
-     This site has a hero photo with white text on it; the academy does not (or tunes its own overlay).
-     ================================================================================================ */
+  /* ---- Colors only this site uses ---- */
   --color-black:#000000;                           /* only ever mixed to transparent: scrims and text shadows */
   --color-scrim:color-mix(in srgb,var(--color-black) 40%,transparent);   /* behind modal dialogs */
   /* Hero tint, top to bottom, in forest. check:contrast composites these stops over the real hero
@@ -139,4 +137,7 @@
     color-mix(in srgb,var(--color-forest) 72%,transparent) 45%,
     color-mix(in srgb,var(--color-forest) 84%,transparent) 70%,
     color-mix(in srgb,var(--color-forest) 92%,transparent) 100%);
+}
+@media (min-width:768px){
+  :root{--header-height:5.25rem;}   /* 84px */
 }
