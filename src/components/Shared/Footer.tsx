@@ -69,7 +69,7 @@ export const Footer = () => (
           <span className="name">TEMPO ABA</span>
         </a>
         <p className="text-center text-small">
-          © Copyright 2025, TEMPO ABA. Site made by{" "}
+          © Copyright 2026, TEMPO ABA. Site made by{" "}
           <a href="http://akashbhowmick.com" className="underline underline-offset-4">
             AKA Code
           </a>
